@@ -6,6 +6,7 @@ import medicationImg from "../assets/images/on3.png";
 import aiCompanionImg from "../assets/images/6.png";
 import saladWellnessImg from "../assets/images/7.png";
 import petCareImg from "../assets/images/pet-care.jpg";
+import teamDoctorsImg from "../assets/images/img.jpg";
 import { ROUTES } from "../router/routes";
 
 export const CITIES = [
@@ -52,6 +53,7 @@ export const LEADERSHIP_TEAM = [
     name: "Dr. Aarav Deshmukh",
     role: "Chief Medical Officer",
     specialty: "MD, Internal Medicine • 14+ yrs experience",
+    city: "Indore & Telehealth",
     bio: "Oversees clinical quality standards, doctor credentialing, and evidence-based teleconsultation protocols across Docdor.",
     image: maleDocImg,
     imagePosition: "50% 15%",
@@ -62,6 +64,7 @@ export const LEADERSHIP_TEAM = [
     name: "Dr. Ananya Kulkarni",
     role: "Head of Diagnostics & Preventive Care",
     specialty: "MD, Pathology • 11+ yrs experience",
+    city: "Mumbai & NABL Network",
     bio: "Leads partnerships with NABL-certified laboratories to deliver reliable home sample collection and rapid digital reports.",
     image: femaleDocImg,
     imagePosition: "50% 18%",
@@ -72,6 +75,7 @@ export const LEADERSHIP_TEAM = [
     name: "Dr. Rohan Mehta",
     role: "Director of Telehealth & Surgery Care",
     specialty: "MS, General Surgery • 12+ yrs experience",
+    city: "Bengaluru & Partner Hospitals",
     bio: "Coordinates surgical second opinions, hospital partnerships, and seamless post-operative follow-up journeys.",
     image: teleDocImg,
     imagePosition: "50% 15%",
@@ -79,13 +83,14 @@ export const LEADERSHIP_TEAM = [
   },
   {
     id: 4,
-    name: "Docdor Clinical AI Team",
+    name: "Docdor Clinical Review Board",
     role: "AI Health Safety & Triage Division",
-    specialty: "Physician-Reviewed Triage Models",
-    bio: "Builds clear, responsible symptom guidance, e-prescription explainers, and lab report insights validated by clinicians.",
-    image: aiCompanionImg,
-    imagePosition: "50% 72%",
-    badge: "AI Safety",
+    specialty: "MBBS & MD Physician Advisory Panel",
+    city: "Pan-India Clinical Audit",
+    bio: "Reviews symptom guidance guardrails, e-prescription explainers, and diagnostic report summaries for strict patient safety.",
+    image: teamDoctorsImg,
+    imagePosition: "50% 18%",
+    badge: "Clinical Safety",
   },
 ];
 

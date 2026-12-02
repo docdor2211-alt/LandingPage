@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import { FiChevronLeft, FiChevronRight, FiPercent } from "react-icons/fi";
+import { A11y, Autoplay, Keyboard } from "swiper/modules";
+import { ChevronLeft, ChevronRight, Percent } from "lucide-react";
 
 import "swiper/css";
 
@@ -15,26 +15,28 @@ const HealthHighlights = ({ isDarkMode, onOpenCarePlan }) => {
   return (
     <section
       id="health-packages"
-      className={`scroll-mt-20 py-20 sm:py-24 transition-colors duration-300 ${
-        isDarkMode ? "bg-[#060B17]" : "bg-slate-50/70"
+      className={`scroll-mt-20 border-t py-16 sm:py-20 transition-colors duration-300 ${
+        isDarkMode
+          ? "border-slate-800/80 bg-[#060B17]"
+          : "border-slate-200/80 bg-white"
       }`}
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <span
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
                 isDarkMode
                   ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
                   : "border-sky-200 bg-sky-50 text-sky-700"
               }`}
             >
-              <FiPercent size={12} className="text-sky-500" />
+              <Percent size={13} className="shrink-0 text-sky-600 dark:text-sky-400" />
               <span>Best Care Offers</span>
             </span>
 
             <h2
-              className={`mt-4 text-3xl font-extrabold sm:text-4xl ${
+              className={`mt-3.5 text-3xl font-extrabold tracking-tight sm:text-4xl ${
                 isDarkMode ? "text-white" : "text-slate-900"
               }`}
             >
@@ -52,41 +54,52 @@ const HealthHighlights = ({ isDarkMode, onOpenCarePlan }) => {
           </div>
 
           {/* Carousel Controls */}
-          <div className="flex items-center gap-2.5 self-start md:self-auto">
-            <button
-              type="button"
-              onClick={() => swiperRef?.slidePrev()}
-              aria-label="Previous offer"
-              className={`flex h-11 w-11 items-center justify-center rounded-xl border transition ${
-                isDarkMode
-                  ? "border-slate-700 bg-slate-900 text-slate-200 hover:border-sky-500/50 hover:text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-sky-400 shadow-xs"
+          <div className="flex items-center gap-3 self-start md:self-auto">
+            <span
+              className={`text-xs font-semibold tabular-nums ${
+                isDarkMode ? "text-slate-400" : "text-slate-500"
               }`}
             >
-              <FiChevronLeft size={19} />
-            </button>
-            <button
-              type="button"
-              onClick={() => swiperRef?.slideNext()}
-              aria-label="Next offer"
-              className={`flex h-11 w-11 items-center justify-center rounded-xl border transition ${
-                isDarkMode
-                  ? "border-slate-700 bg-slate-900 text-slate-200 hover:border-sky-500/50 hover:text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-sky-400 shadow-xs"
-              }`}
-            >
-              <FiChevronRight size={19} />
-            </button>
+              {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(healthHighlights.length).padStart(2, "0")}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => swiperRef?.slidePrev()}
+                aria-label="Previous offer"
+                className={`flex h-10 w-10 items-center justify-center rounded-xl border transition cursor-pointer ${
+                  isDarkMode
+                    ? "border-slate-700 bg-slate-900 text-slate-200 hover:border-sky-500/50 hover:text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
+                }`}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => swiperRef?.slideNext()}
+                aria-label="Next offer"
+                className={`flex h-10 w-10 items-center justify-center rounded-xl border transition cursor-pointer ${
+                  isDarkMode
+                    ? "border-slate-700 bg-slate-900 text-slate-200 hover:border-sky-500/50 hover:text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
+                }`}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
         </div>
 
         <Swiper
           onSwiper={setSwiperRef}
           onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-          modules={[Autoplay]}
+          modules={[Autoplay, Keyboard, A11y]}
+          keyboard={{ enabled: true }}
           spaceBetween={24}
           autoplay={{
-            delay: 4200,
+            delay: 4600,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}
@@ -118,12 +131,12 @@ const HealthHighlights = ({ isDarkMode, onOpenCarePlan }) => {
                 type="button"
                 aria-label={`View offer ${idx + 1}: ${item.title}`}
                 onClick={() => swiperRef?.slideToLoop(idx)}
-                className={`h-1 rounded-sm transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                   active
-                    ? "w-10 bg-sky-500"
+                    ? "w-8 bg-sky-600 dark:bg-sky-400"
                     : isDarkMode
-                      ? "w-4 bg-slate-700 hover:bg-slate-600"
-                      : "w-4 bg-slate-300 hover:bg-slate-400"
+                      ? "w-3 bg-slate-700 hover:bg-slate-600"
+                      : "w-3 bg-slate-200 hover:bg-slate-300"
                 }`}
               />
             );

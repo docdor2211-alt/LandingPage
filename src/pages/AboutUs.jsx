@@ -9,6 +9,7 @@ import {
   FiShield,
   FiUsers,
 } from "react-icons/fi";
+import { BadgeCheck, GraduationCap, MapPin, Stethoscope } from "lucide-react";
 import CardImage from "../components/common/CardImage";
 import PageHero from "../components/common/PageHero";
 import Link from "../router/Link";
@@ -286,78 +287,143 @@ const AboutUs = ({ isDarkMode }) => {
         className={`border-y py-16 md:py-20 transition-colors scroll-mt-24 ${
           isDarkMode
             ? "border-slate-800/80 bg-slate-900/40"
-            : "border-slate-200/70 bg-gradient-to-b from-sky-50/60 to-white"
+            : "border-slate-200/80 bg-slate-50/70"
         }`}
       >
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <span
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${pillBadgeClass}`}
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${pillBadgeClass}`}
               >
-                Medical Advisory & Leadership
+                <Stethoscope size={13} className="shrink-0 text-sky-600 dark:text-sky-400" />
+                <span>Medical Advisory &amp; Leadership</span>
               </span>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold">
+              <h2 className="mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight">
                 Guided by Experienced Physicians
               </h2>
+              <p
+                className={`mt-2 max-w-2xl text-sm sm:text-base ${
+                  isDarkMode ? "text-slate-400" : "text-slate-600"
+                }`}
+              >
+                Every consultation protocol, diagnostic partner, and patient safety guardrail is
+                supervised by licensed medical specialists.
+              </p>
             </div>
             <Link
               to={ROUTES.BLOG}
-              className="inline-flex items-center gap-2 text-sm font-bold text-sky-500 hover:text-sky-400 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 transition-colors"
             >
               <span>Read articles by our doctors</span>
               <FiArrowRight />
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {LEADERSHIP_TEAM.map((member) => (
-              <motion.div
+              <motion.article
                 key={member.id}
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.22 }}
-                className={`group overflow-hidden rounded-3xl border transition ${
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className={`flex flex-col justify-between rounded-2xl border p-6 transition-all duration-200 ${
                   isDarkMode
                     ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
-                    : "border-slate-200/80 bg-white shadow-sm hover:border-sky-300"
+                    : "border-slate-200 bg-white shadow-2xs hover:border-sky-300 hover:shadow-md"
                 }`}
               >
-                <div
-                  className={`relative aspect-[4/3] w-full overflow-hidden ${
-                    isDarkMode ? "bg-slate-800" : "bg-sky-50"
-                  }`}
-                >
-                  <CardImage
-                    src={member.image}
-                    alt={member.name}
-                    objectPosition={member.imagePosition || "center"}
-                    isDarkMode={isDarkMode}
-                    className="transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/45 to-transparent" />
-                  <span className="absolute left-3.5 top-3.5 rounded-full bg-slate-950/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-                    {member.badge}
-                  </span>
-                </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-bold">{member.name}</h3>
-                  <p className="text-xs font-bold text-sky-500">{member.role}</p>
+                <div>
+                  <div className="flex items-start gap-4 sm:gap-5">
+                    <div
+                      className={`h-24 w-24 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-2xl border ${
+                        isDarkMode
+                          ? "border-slate-800 bg-slate-800"
+                          : "border-slate-200/80 bg-slate-100"
+                      }`}
+                    >
+                      <CardImage
+                        src={member.image}
+                        alt={member.name}
+                        objectPosition={member.imagePosition || "center"}
+                        isDarkMode={isDarkMode}
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${
+                          isDarkMode
+                            ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
+                            : "border-sky-200 bg-sky-50 text-sky-700"
+                        }`}
+                      >
+                        <BadgeCheck size={12} className="shrink-0" />
+                        <span>{member.badge}</span>
+                      </span>
+
+                      <h3
+                        className={`mt-2 text-lg sm:text-xl font-bold leading-snug ${
+                          isDarkMode ? "text-white" : "text-slate-900"
+                        }`}
+                      >
+                        {member.name}
+                      </h3>
+
+                      <p
+                        className={`mt-0.5 text-xs sm:text-sm font-semibold ${
+                          isDarkMode ? "text-sky-400" : "text-sky-700"
+                        }`}
+                      >
+                        {member.role}
+                      </p>
+
+                      <p
+                        className={`mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium ${
+                          isDarkMode ? "text-slate-400" : "text-slate-500"
+                        }`}
+                      >
+                        <GraduationCap size={14} className="shrink-0 opacity-80" />
+                        <span>{member.specialty}</span>
+                      </p>
+                    </div>
+                  </div>
+
                   <p
-                    className={`mt-1 text-xs font-medium ${
-                      isDarkMode ? "text-slate-400" : "text-slate-500"
-                    }`}
-                  >
-                    {member.specialty}
-                  </p>
-                  <p
-                    className={`mt-3 text-sm leading-relaxed ${
+                    className={`mt-4 text-sm leading-relaxed ${
                       isDarkMode ? "text-slate-300" : "text-slate-600"
                     }`}
                   >
                     {member.bio}
                   </p>
                 </div>
-              </motion.div>
+
+                <div
+                  className={`mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-xs ${
+                    isDarkMode ? "border-slate-800" : "border-slate-100"
+                  }`}
+                >
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-medium ${
+                      isDarkMode ? "text-slate-400" : "text-slate-500"
+                    }`}
+                  >
+                    <MapPin size={13} className="shrink-0 text-sky-600 dark:text-sky-400" />
+                    <span>{member.city || "NMC Verified"}</span>
+                  </span>
+
+                  <Link
+                    to={`${ROUTES.CONTACT}?topic=package`}
+                    className={`inline-flex items-center gap-1.5 font-semibold transition-colors ${
+                      isDarkMode
+                        ? "text-sky-400 hover:text-sky-300"
+                        : "text-sky-700 hover:text-sky-800"
+                    }`}
+                  >
+                    <span>Consult Care Team</span>
+                    <FiArrowRight size={13} />
+                  </Link>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>

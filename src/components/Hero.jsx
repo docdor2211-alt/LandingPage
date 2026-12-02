@@ -1,21 +1,24 @@
 import { motion } from "framer-motion";
-import { FaApple, FaGooglePlay, FaStar } from "react-icons/fa";
 import {
-  FiArrowRight,
-  FiClock,
-  FiShield,
-  FiUsers,
-  FiVideo,
-} from "react-icons/fi";
+  ArrowRight,
+  BadgeCheck,
+  Calendar,
+  Clock,
+  ShieldCheck,
+  Star,
+  Users,
+  Video,
+} from "lucide-react";
+import { FaApple, FaGooglePlay } from "react-icons/fa";
 import heroDocImg from "../assets/images/hero-doctor.jpg";
 import CardImage from "./common/CardImage";
 import Link from "../router/Link";
 import { ROUTES } from "../router/routes";
 
 const HERO_METRICS = [
-  { value: "50K+", label: "Patients Served", icon: FiUsers },
-  { value: "500+", label: "NMC Doctors", icon: FiShield },
-  { value: "10 min", label: "Avg. Video Connect", icon: FiClock },
+  { value: "50K+", label: "Patients Served", icon: Users },
+  { value: "500+", label: "NMC Doctors", icon: ShieldCheck },
+  { value: "10 min", label: "Avg. Video Connect", icon: Clock },
 ];
 
 const Hero = ({ isDarkMode, onOpenDownload }) => {
@@ -28,53 +31,41 @@ const Hero = ({ isDarkMode, onOpenDownload }) => {
 
   return (
     <section
-      className={`relative overflow-hidden border-b transition-colors duration-300 ${
+      className={`relative border-b transition-colors duration-300 ${
         isDarkMode
-          ? "border-slate-800/70 bg-gradient-to-br from-[#060B17] via-[#0B1324] to-[#071522]"
-          : "border-slate-200/70 bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/50"
+          ? "border-slate-800 bg-[#060B17]"
+          : "border-slate-200/80 bg-white"
       }`}
     >
-      {/* Background texture & ambient radial glow */}
-      <div className="pointer-events-none absolute inset-0 bg-medical-grid opacity-55" />
-      <div
-        className={`pointer-events-none absolute -top-32 -left-28 h-96 w-96 rounded-full blur-3xl ${
-          isDarkMode ? "bg-sky-500/15" : "bg-sky-300/35"
-        }`}
-      />
-      <div
-        className={`pointer-events-none absolute -bottom-24 right-0 h-96 w-96 rounded-full blur-3xl ${
-          isDarkMode ? "bg-teal-500/12" : "bg-teal-200/35"
-        }`}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-12 sm:py-16 lg:py-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Copy, CTAs & Trust Stats */}
+      <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16 lg:py-20">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Editorial Headline, Actions & Clinical Metrics */}
           <motion.div
             className="lg:col-span-7 text-center lg:text-left"
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
           >
             <div className="flex justify-center lg:justify-start">
               <span
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs sm:text-sm font-semibold shadow-xs ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${
                   isDarkMode
                     ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
-                    : "border-sky-200 bg-white/90 text-sky-800"
+                    : "border-sky-200 bg-sky-50 text-sky-700"
                 }`}
               >
+                <ShieldCheck size={14} className="shrink-0 text-sky-600 dark:text-sky-400" />
                 <span>NMC-Verified Doctors &bull; 24/7 Care</span>
               </span>
             </div>
 
             <h1
-              className={`mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.35rem] ${
+              className={`mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.25rem] ${
                 isDarkMode ? "text-white" : "text-slate-900"
               }`}
             >
               Your Complete{" "}
-              <span className="bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 bg-clip-text text-transparent">
+              <span className={isDarkMode ? "text-sky-400" : "text-sky-600"}>
                 Healthcare Ecosystem
               </span>{" "}
               In One App.
@@ -90,94 +81,105 @@ const Hero = ({ isDarkMode, onOpenDownload }) => {
               calm, private place.
             </p>
 
-            {/* Primary App & Booking Actions */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            {/* Primary & App Store Actions */}
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3">
+              <Link
+                to={`${ROUTES.CONTACT}?topic=package`}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-sky-600 px-5 py-3.5 text-sm font-semibold text-white shadow-xs transition hover:bg-sky-700"
+              >
+                <Video size={17} />
+                <span>Book Consultation</span>
+                <ArrowRight size={15} />
+              </Link>
+
               <button
                 type="button"
                 onClick={() => onOpenDownload && onOpenDownload("ios")}
-                className={`w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl border px-5 py-3.5 text-sm shadow-lg transition hover:-translate-y-0.5 ${
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl border px-4 py-3 text-sm transition cursor-pointer ${
                   isDarkMode
-                    ? "border-slate-700 bg-slate-900 text-white hover:border-slate-500 shadow-black/40"
-                    : "border-slate-900 bg-slate-900 text-white hover:bg-slate-800 shadow-slate-900/15"
+                    ? "border-slate-700 bg-slate-900 text-white hover:border-slate-600 hover:bg-slate-800"
+                    : "border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
                 }`}
               >
-                <FaApple size={24} />
+                <FaApple size={20} className="shrink-0" />
                 <div className="text-left leading-tight">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-300">
+                  <p
+                    className={`text-[10px] font-medium uppercase tracking-wider ${
+                      isDarkMode ? "text-slate-400" : "text-slate-500"
+                    }`}
+                  >
                     Download on
                   </p>
-                  <p className="font-bold">App Store</p>
+                  <p className="font-bold text-xs sm:text-sm">App Store</p>
                 </div>
               </button>
 
               <button
                 type="button"
                 onClick={() => onOpenDownload && onOpenDownload("android")}
-                className="w-full sm:w-auto flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-5 py-3.5 text-sm text-white shadow-lg shadow-sky-500/25 transition hover:-translate-y-0.5 hover:brightness-105"
-              >
-                <FaGooglePlay size={20} />
-                <div className="text-left leading-tight">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-sky-50">
-                    Get it on
-                  </p>
-                  <p className="font-bold">Google Play</p>
-                </div>
-              </button>
-
-              <Link
-                to={`${ROUTES.CONTACT}?topic=package`}
-                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-semibold transition ${
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl border px-4 py-3 text-sm transition cursor-pointer ${
                   isDarkMode
-                    ? "border-slate-700 bg-slate-800/70 text-slate-100 hover:border-sky-500/60 hover:bg-slate-800"
-                    : "border-slate-200 bg-white text-slate-800 hover:border-sky-300 hover:bg-sky-50/50 shadow-xs"
+                    ? "border-slate-700 bg-slate-900 text-white hover:border-slate-600 hover:bg-slate-800"
+                    : "border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
                 }`}
               >
-                <FiVideo size={16} className="text-sky-500" />
-                <span>Book Consult</span>
-              </Link>
+                <FaGooglePlay size={16} className="shrink-0 text-sky-600 dark:text-sky-400" />
+                <div className="text-left leading-tight">
+                  <p
+                    className={`text-[10px] font-medium uppercase tracking-wider ${
+                      isDarkMode ? "text-slate-400" : "text-slate-500"
+                    }`}
+                  >
+                    Get it on
+                  </p>
+                  <p className="font-bold text-xs sm:text-sm">Google Play</p>
+                </div>
+              </button>
             </div>
 
-            <div className="mt-6 flex items-center justify-center lg:justify-start">
+            <div className="mt-5 flex items-center justify-center lg:justify-start">
               <button
                 type="button"
                 onClick={handleExploreServices}
-                className={`group inline-flex items-center gap-2 text-sm font-semibold transition ${
+                className={`group inline-flex items-center gap-1.5 text-sm font-semibold transition cursor-pointer ${
                   isDarkMode
-                    ? "text-sky-300 hover:text-sky-200"
-                    : "text-sky-700 hover:text-sky-900"
+                    ? "text-sky-400 hover:text-sky-300"
+                    : "text-sky-700 hover:text-sky-800"
                 }`}
               >
                 <span>Explore all 6 care services</span>
-                <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
               </button>
             </div>
 
-            {/* Trust Metrics */}
-            <div className="mt-9 grid grid-cols-3 gap-3 sm:gap-4 max-w-xl mx-auto lg:mx-0">
+            {/* Clean Clinical Trust Metrics */}
+            <div
+              className={`mt-9 grid grid-cols-3 divide-x rounded-2xl border max-w-xl mx-auto lg:mx-0 ${
+                isDarkMode
+                  ? "divide-slate-800 border-slate-800 bg-slate-900/60"
+                  : "divide-slate-200 border-slate-200 bg-slate-50/70"
+              }`}
+            >
               {HERO_METRICS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={item.label}
-                    className={`rounded-2xl border p-3.5 sm:p-4 text-left transition ${
-                      isDarkMode
-                        ? "border-slate-800 bg-slate-900/80"
-                        : "border-slate-200/80 bg-white/90 shadow-xs"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
+                  <div key={item.label} className="p-3.5 sm:p-4 text-left">
+                    <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-xl sm:text-2xl font-extrabold tabular-nums ${
+                        className={`text-lg sm:text-2xl font-extrabold tabular-nums ${
                           isDarkMode ? "text-white" : "text-slate-900"
                         }`}
                       >
                         {item.value}
                       </span>
-                      <Icon className="hidden sm:block text-sky-500" size={16} />
+                      <Icon
+                        size={16}
+                        className="hidden sm:block shrink-0 text-sky-600 dark:text-sky-400"
+                      />
                     </div>
                     <p
-                      className={`mt-1 text-xs font-medium ${
-                        isDarkMode ? "text-slate-400" : "text-slate-500"
+                      className={`mt-1 text-[11px] sm:text-xs font-medium ${
+                        isDarkMode ? "text-slate-400" : "text-slate-600"
                       }`}
                     >
                       {item.label}
@@ -188,78 +190,129 @@ const Hero = ({ isDarkMode, onOpenDownload }) => {
             </div>
           </motion.div>
 
-          {/* Right Column: Editorial Doctor Showcase */}
+          {/* Right Column: Clean Realistic Clinician Card */}
           <motion.div
-            className="lg:col-span-5 relative flex justify-center"
-            initial={{ opacity: 0, y: 20 }}
+            className="lg:col-span-5 flex justify-center"
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
+            transition={{ duration: 0.4, delay: 0.06, ease: "easeOut" }}
           >
-            <div className="relative w-full max-w-sm sm:max-w-md">
-              {/* Soft glow ring */}
+            <div
+              className={`w-full max-w-md overflow-hidden rounded-2xl border transition-colors ${
+                isDarkMode
+                  ? "border-slate-800 bg-slate-900 shadow-lg shadow-black/30"
+                  : "border-slate-200 bg-white shadow-sm"
+              }`}
+            >
+              {/* Unobstructed Portrait Frame */}
               <div
-                className={`pointer-events-none absolute -inset-4 rounded-[2.5rem] blur-2xl ${
+                className={`h-64 sm:h-72 w-full overflow-hidden border-b ${
                   isDarkMode
-                    ? "bg-gradient-to-tr from-sky-500/20 to-teal-500/15"
-                    : "bg-gradient-to-tr from-sky-300/35 to-cyan-200/35"
-                }`}
-              />
-
-              {/* Main Showcase Card */}
-              <div
-                className={`relative overflow-hidden rounded-[2rem] border p-3 shadow-2xl ${
-                  isDarkMode
-                    ? "border-slate-700/80 bg-slate-900/90 shadow-black/50"
-                    : "border-white/90 bg-white/95 shadow-[0_24px_70px_-15px_rgba(14,165,233,0.28)]"
+                    ? "border-slate-800 bg-slate-800"
+                    : "border-slate-100 bg-slate-100"
                 }`}
               >
-                <div className="relative h-[340px] sm:h-[410px] w-full overflow-hidden rounded-[1.5rem] bg-sky-100 dark:bg-slate-800">
-                  <CardImage
-                    src={heroDocImg}
-                    alt="Docdor verified medical specialist"
-                    objectPosition="50% 16%"
-                    loading="eager"
-                    isDarkMode={isDarkMode}
-                  />
+                <CardImage
+                  src={heroDocImg}
+                  alt="Docdor verified medical specialist"
+                  objectPosition="50% 14%"
+                  loading="eager"
+                  isDarkMode={isDarkMode}
+                />
+              </div>
 
-                  {/* Subtle bottom vignette */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
+              {/* Structured Clinical Details */}
+              <div className="p-5 sm:p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p
+                      className={`text-base font-bold ${
+                        isDarkMode ? "text-white" : "text-slate-900"
+                      }`}
+                    >
+                      Dr. Aarav Deshmukh
+                    </p>
+                    <p
+                      className={`mt-0.5 text-xs font-medium ${
+                        isDarkMode ? "text-slate-400" : "text-slate-500"
+                      }`}
+                    >
+                      MBBS, MD &bull; Internal Medicine &amp; Primary Care
+                    </p>
+                  </div>
 
-                  {/* Top-left Live Availability Badge */}
-                  <div
-                    className={`absolute left-3.5 top-3.5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-md shadow-sm ${
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
                       isDarkMode
-                        ? "border-slate-700/80 bg-slate-900/85 text-slate-100"
-                        : "border-white/80 bg-white/90 text-slate-800"
+                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                        : "border-emerald-200 bg-emerald-50 text-emerald-700"
                     }`}
                   >
-                    <FiVideo size={13} className="text-sky-500" />
-                    <span>Next Video Slot: 8 mins</span>
+                    <BadgeCheck size={13} />
+                    <span>NMC Verified</span>
+                  </span>
+                </div>
+
+                {/* Availability & Verified Rating */}
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  <div
+                    className={`rounded-xl border p-3 ${
+                      isDarkMode
+                        ? "border-slate-800 bg-slate-800/60"
+                        : "border-slate-200/80 bg-slate-50/70"
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      <Clock size={12} className="text-sky-600 dark:text-sky-400" />
+                      <span>Next Video Slot</span>
+                    </div>
+                    <p
+                      className={`mt-1 text-xs sm:text-sm font-bold tabular-nums ${
+                        isDarkMode ? "text-white" : "text-slate-900"
+                      }`}
+                    >
+                      Today, 8 mins
+                    </p>
                   </div>
 
-                  {/* Bottom Embedded Info Strip */}
-                  <div className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-2 rounded-2xl border border-white/20 bg-slate-950/70 px-4 py-3 text-white backdrop-blur-md">
-                    <div>
-                      <p className="text-xs font-medium text-sky-300">
-                        Verified Patient Rating
-                      </p>
-                      <div className="mt-0.5 flex items-center gap-1.5">
-                        <div className="flex items-center gap-0.5 text-amber-400">
-                          <FaStar size={12} />
-                          <FaStar size={12} />
-                          <FaStar size={12} />
-                          <FaStar size={12} />
-                          <FaStar size={12} />
-                        </div>
-                        <span className="text-sm font-bold tabular-nums">4.9</span>
-                        <span className="text-xs text-slate-300">(12.4K+)</span>
-                      </div>
+                  <div
+                    className={`rounded-xl border p-3 ${
+                      isDarkMode
+                        ? "border-slate-800 bg-slate-800/60"
+                        : "border-slate-200/80 bg-slate-50/70"
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      <Star size={12} className="fill-amber-400 text-amber-400" />
+                      <span>Patient Rating</span>
                     </div>
-                    <span className="rounded-xl bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-300">
-                      NMC Certified
-                    </span>
+                    <p
+                      className={`mt-1 text-xs sm:text-sm font-bold tabular-nums ${
+                        isDarkMode ? "text-white" : "text-slate-900"
+                      }`}
+                    >
+                      4.9 / 5.0{" "}
+                      <span className="font-normal text-slate-500 dark:text-slate-400">
+                        (12.4K+)
+                      </span>
+                    </p>
                   </div>
                 </div>
+
+                <Link
+                  to={`${ROUTES.CONTACT}?topic=package`}
+                  className={`mt-4 flex w-full items-center justify-between rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-semibold transition ${
+                    isDarkMode
+                      ? "border-slate-700 bg-slate-800 text-slate-100 hover:border-sky-500/50"
+                      : "border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-300 hover:bg-sky-50/60 hover:text-sky-800"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Calendar size={15} className="text-sky-600 dark:text-sky-400" />
+                    <span>Schedule Video or Clinic Visit</span>
+                  </span>
+                  <ArrowRight size={15} className="text-sky-600 dark:text-sky-400" />
+                </Link>
               </div>
             </div>
           </motion.div>
