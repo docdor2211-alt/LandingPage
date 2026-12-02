@@ -51,7 +51,7 @@ const AppDownloadModal = ({ isOpen, platform, onClose, isDarkMode }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -61,18 +61,18 @@ const AppDownloadModal = ({ isOpen, platform, onClose, isDarkMode }) => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="download-modal-title"
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            initial={{ opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            transition={{ duration: 0.22 }}
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-md overflow-hidden rounded-3xl border p-6 sm:p-8 shadow-2xl ${
+            className={`relative w-full max-w-md overflow-hidden rounded-2xl border p-6 sm:p-8 shadow-xl ${
               isDarkMode
-                ? "border-slate-700/90 bg-slate-900 text-slate-100"
+                ? "border-slate-700 bg-slate-900 text-slate-100"
                 : "border-slate-200 bg-white text-slate-900"
             }`}
           >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-sky-600" />
 
             <button
               type="button"
@@ -88,8 +88,8 @@ const AppDownloadModal = ({ isOpen, platform, onClose, isDarkMode }) => {
             </button>
 
             <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-teal-500 text-white shadow-lg shadow-sky-500/25">
-                {platform === "ios" ? <FaApple size={24} /> : <FaGooglePlay size={20} />}
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-600 text-white">
+                {platform === "ios" ? <FaApple size={22} /> : <FaGooglePlay size={18} />}
               </div>
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-sky-500">
@@ -151,7 +151,7 @@ const AppDownloadModal = ({ isOpen, platform, onClose, isDarkMode }) => {
                 {error && <p className="text-xs font-medium text-rose-500">{error}</p>}
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105"
+                  className="w-full rounded-xl bg-sky-600 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
                 >
                   Send App Link
                 </button>

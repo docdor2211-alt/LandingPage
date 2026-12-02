@@ -1,56 +1,58 @@
-import { FiArrowLeft, FiArrowRight, FiCompass, FiMessageCircle } from "react-icons/fi";
+import { ArrowLeft, ArrowRight, Compass, MessageCircle } from "lucide-react";
 import Link from "../router/Link";
 import { COMPANY_LINKS, ROUTES, SUPPORT_LINKS } from "../router/routes";
 
 const NotFound = ({ isDarkMode }) => {
   return (
-    <section className="relative overflow-hidden py-16 md:py-24">
-      <div className="pointer-events-none absolute inset-0 bg-medical-grid opacity-50" />
-      <div
-        className={`pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full blur-3xl ${
-          isDarkMode ? "bg-sky-500/15" : "bg-sky-200/50"
-        }`}
-      />
-
-      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-sky-500 shadow-sm">
-          <FiCompass size={32} />
+    <section
+      className={`py-16 md:py-24 transition-colors ${
+        isDarkMode ? "bg-[#060B17]" : "bg-slate-50/60"
+      }`}
+    >
+      <div className="mx-auto max-w-4xl px-6 text-center">
+        <div
+          className={`mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl border ${
+            isDarkMode
+              ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+              : "border-sky-100 bg-sky-50 text-sky-600"
+          }`}
+        >
+          <Compass size={28} />
         </div>
 
-        <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-sky-500">
-          404 • Page Not Found
+        <p className="mt-5 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+          404 &bull; Page Not Found
         </p>
-        <h1 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold">
+        <h1 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
           We couldn&apos;t find{" "}
-          <span className="bg-gradient-to-r from-sky-500 to-teal-500 bg-clip-text text-transparent">
-            that page
-          </span>
+          <span className={isDarkMode ? "text-sky-400" : "text-sky-600"}>that page</span>
         </h1>
         <p
           className={`mx-auto mt-3 max-w-lg text-sm sm:text-base leading-relaxed ${
             isDarkMode ? "text-slate-400" : "text-slate-600"
           }`}
         >
-          The link may have moved or been mistyped. Jump back to the homepage or choose one of our Company and Support pages below.
+          The link may have moved or been mistyped. Jump back to the homepage or choose one of our
+          Company and Support pages below.
         </p>
 
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             to={ROUTES.HOME}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105"
+            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
-            <FiArrowLeft />
+            <ArrowLeft size={16} />
             <span>Back to Home</span>
           </Link>
           <Link
             to={ROUTES.CONTACT}
-            className={`inline-flex items-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-semibold transition ${
+            className={`inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition ${
               isDarkMode
-                ? "border-slate-700 bg-slate-800/80 text-slate-100 hover:border-sky-500/50"
-                : "border-slate-200 bg-white text-slate-900 hover:border-sky-300 shadow-xs"
+                ? "border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-600"
+                : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 shadow-2xs"
             }`}
           >
-            <FiMessageCircle className="text-sky-500" />
+            <MessageCircle size={15} className="text-sky-600 dark:text-sky-400" />
             <span>Contact Support</span>
           </Link>
         </div>
@@ -62,17 +64,17 @@ const NotFound = ({ isDarkMode }) => {
               to={item.to}
               className={`group rounded-2xl border p-4 transition ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/90 hover:border-sky-500/50"
-                  : "border-slate-200/80 bg-white shadow-xs hover:border-sky-300"
+                  ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
+                  : "border-slate-200 bg-white shadow-2xs hover:border-sky-300"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="font-bold text-sm group-hover:text-sky-500 transition-colors">
+                <p className="font-bold text-sm group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                   {item.label}
                 </p>
-                <FiArrowRight
+                <ArrowRight
                   size={14}
-                  className="shrink-0 text-sky-500 opacity-0 transition-all group-hover:opacity-100 group-hover:translate-x-0.5"
+                  className="shrink-0 text-sky-600 dark:text-sky-400 opacity-0 transition-all group-hover:opacity-100 group-hover:translate-x-0.5"
                 />
               </div>
               <p className={`mt-1 text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>

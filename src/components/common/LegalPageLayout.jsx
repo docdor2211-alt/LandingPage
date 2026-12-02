@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiArrowRight, FiCalendar, FiFileText, FiPrinter } from "react-icons/fi";
+import { ArrowRight, Calendar, FileText, Printer } from "lucide-react";
 import PageHero from "./PageHero";
 import Link from "../../router/Link";
 import { ROUTES } from "../../router/routes";
@@ -62,7 +62,7 @@ const LegalPageLayout = ({
   ].filter((item) => item.label !== currentPage);
 
   return (
-    <div>
+    <div className={isDarkMode ? "bg-[#060B17]" : "bg-slate-50/60"}>
       <PageHero
         isDarkMode={isDarkMode}
         badge={badge}
@@ -81,38 +81,38 @@ const LegalPageLayout = ({
             <button
               type="button"
               onClick={() => window.print()}
-              className={`inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
                 heroAction
                   ? isDarkMode
-                    ? "border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-sky-500/60 hover:bg-slate-800"
-                    : "border border-slate-200 bg-white text-slate-800 hover:border-sky-300 hover:bg-sky-50 shadow-2xs"
-                  : "bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 text-white shadow-md shadow-sky-500/20 hover:brightness-105"
+                    ? "border border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-600"
+                    : "border border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
+                  : "bg-sky-600 text-white hover:bg-sky-700 shadow-2xs"
               }`}
             >
-              <FiPrinter size={14} />
+              <Printer size={15} />
               <span>Print / Save PDF</span>
             </button>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium ${
                 isDarkMode
-                  ? "bg-slate-800/80 text-slate-300"
-                  : "bg-sky-100/60 text-slate-700"
+                  ? "border-slate-800 bg-slate-900 text-slate-300"
+                  : "border-slate-200 bg-slate-50 text-slate-600"
               }`}
             >
-              <FiCalendar size={12} className="text-sky-500" />
+              <Calendar size={12} className="text-sky-600 dark:text-sky-400" />
               Effective: {effectiveDate}
             </span>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium tabular-nums ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium tabular-nums ${
                 isDarkMode
-                  ? "bg-slate-800/80 text-slate-300"
-                  : "bg-sky-100/60 text-slate-700"
+                  ? "border-slate-800 bg-slate-900 text-slate-300"
+                  : "border-slate-200 bg-slate-50 text-slate-600"
               }`}
             >
-              <FiFileText size={12} className="text-sky-500" />
+              <FileText size={12} className="text-sky-600 dark:text-sky-400" />
               {version}
             </span>
           </div>
@@ -125,13 +125,19 @@ const LegalPageLayout = ({
             {summaryCards.map((card) => (
               <div
                 key={card.title}
-                className={`rounded-3xl border p-6 transition-colors ${
+                className={`rounded-2xl border p-6 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/90"
-                    : "border-slate-200/80 bg-white shadow-[0_12px_30px_rgba(14,165,233,0.07)]"
+                    ? "border-slate-800 bg-slate-900"
+                    : "border-slate-200 bg-white shadow-2xs"
                 }`}
               >
-                <div className="mb-3.5 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-sky-500">
+                <div
+                  className={`mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
+                    isDarkMode
+                      ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                      : "border-sky-100 bg-sky-50 text-sky-600"
+                  }`}
+                >
                   {card.icon}
                 </div>
                 <h2 className="text-base font-bold">{card.title}</h2>
@@ -149,20 +155,20 @@ const LegalPageLayout = ({
 
         {topBanner && <div className="mb-10">{topBanner}</div>}
 
-        <div className="grid gap-10 lg:grid-cols-12 print:block items-start">
+        <div className="grid gap-8 lg:grid-cols-12 print:block items-start">
           {/* Table of Contents */}
-          <aside className="print:hidden lg:col-span-4 lg:sticky lg:top-28 space-y-5">
+          <aside className="print:hidden lg:col-span-4 lg:sticky lg:top-24 space-y-5">
             <div
-              className={`rounded-3xl border p-5 ${
+              className={`rounded-2xl border p-5 ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/90"
-                  : "border-slate-200/80 bg-white shadow-sm"
+                  ? "border-slate-800 bg-slate-900"
+                  : "border-slate-200 bg-white shadow-2xs"
               }`}
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-sky-500">
+              <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 On This Page
               </p>
-              <ul className="mt-4 space-y-1.5">
+              <ul className="mt-4 space-y-1">
                 {sections.map((section, idx) => {
                   const active = activeSectionId === section.id;
                   return (
@@ -182,7 +188,7 @@ const LegalPageLayout = ({
                       >
                         <span
                           className={`text-xs tabular-nums ${
-                            active ? "text-sky-500 font-bold" : "opacity-60"
+                            active ? "text-sky-600 dark:text-sky-400 font-bold" : "opacity-60"
                           }`}
                         >
                           {String(idx + 1).padStart(2, "0")}
@@ -196,10 +202,10 @@ const LegalPageLayout = ({
             </div>
 
             <div
-              className={`rounded-3xl border p-5 ${
+              className={`rounded-2xl border p-5 ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/90"
-                  : "border-sky-100 bg-gradient-to-br from-sky-50 to-white"
+                  ? "border-slate-800 bg-slate-900"
+                  : "border-slate-200 bg-white shadow-2xs"
               }`}
             >
               <p className="font-bold text-sm">Have questions about this policy?</p>
@@ -212,33 +218,39 @@ const LegalPageLayout = ({
               </p>
               <Link
                 to={`${ROUTES.CONTACT}?topic=policy`}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-sky-500/20 transition hover:brightness-105"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-700"
               >
                 <span>Contact Support</span>
-                <FiArrowRight />
+                <ArrowRight size={14} />
               </Link>
             </div>
           </aside>
 
           {/* Main Document Body */}
-          <div className="lg:col-span-8 lg:print:col-span-12 space-y-6">
+          <div className="lg:col-span-8 lg:print:col-span-12 space-y-5">
             {children}
 
             {sections.map((section, idx) => (
               <article
                 key={section.id}
                 id={section.id}
-                className={`scroll-mt-28 rounded-3xl border p-6 sm:p-8 transition-colors ${
+                className={`scroll-mt-24 rounded-2xl border p-6 sm:p-8 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/80"
-                    : "border-slate-200/80 bg-white shadow-sm"
+                    ? "border-slate-800 bg-slate-900"
+                    : "border-slate-200 bg-white shadow-2xs"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-xs font-extrabold tabular-nums text-sky-500">
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-bold tabular-nums ${
+                      isDarkMode
+                        ? "border-sky-500/30 bg-sky-500/10 text-sky-400"
+                        : "border-sky-200 bg-sky-50 text-sky-700"
+                    }`}
+                  >
                     {idx + 1}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-extrabold">{section.title}</h2>
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight">{section.title}</h2>
                 </div>
 
                 <div
@@ -254,7 +266,7 @@ const LegalPageLayout = ({
                     <ul className="mt-3 space-y-2.5 pl-1">
                       {section.bullets.map((bullet, bIdx) => (
                         <li key={bIdx} className="flex items-start gap-2.5">
-                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600 dark:bg-sky-400" />
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -266,13 +278,13 @@ const LegalPageLayout = ({
 
             {/* Cross-links to related policies */}
             <div
-              className={`print:hidden rounded-3xl border p-6 ${
+              className={`print:hidden rounded-2xl border p-6 ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/90"
-                  : "border-slate-200/80 bg-white"
+                  ? "border-slate-800 bg-slate-900"
+                  : "border-slate-200 bg-white shadow-2xs"
               }`}
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-sky-500">
+              <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 Related Support &amp; Policies
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -280,14 +292,17 @@ const LegalPageLayout = ({
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`group flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-semibold transition ${
+                    className={`group flex items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition ${
                       isDarkMode
                         ? "border-slate-800 bg-slate-800/60 text-slate-200 hover:border-sky-500/50"
-                        : "border-slate-200/80 bg-slate-50 text-slate-800 hover:border-sky-300 hover:bg-sky-50/50"
+                        : "border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-300 hover:bg-sky-50/50"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <FiArrowRight className="text-sky-500 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight
+                      size={15}
+                      className="text-sky-600 dark:text-sky-400 transition-transform group-hover:translate-x-0.5"
+                    />
                   </Link>
                 ))}
               </div>

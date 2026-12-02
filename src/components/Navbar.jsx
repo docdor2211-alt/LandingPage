@@ -165,16 +165,16 @@ const Navbar = ({
     : "border-slate-200/90 bg-slate-50/90 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-400 focus:ring-sky-400/25";
 
   const dropdownMenuClasses = isDarkMode
-    ? "border-slate-700/90 bg-slate-900/98 text-slate-100 shadow-2xl shadow-black/60 backdrop-blur-xl"
-    : "border-slate-200/80 bg-white/98 text-slate-900 shadow-2xl shadow-sky-900/10 backdrop-blur-xl";
+    ? "border-slate-700 bg-slate-900 text-slate-100 shadow-lg shadow-black/50"
+    : "border-slate-200 bg-white text-slate-900 shadow-lg shadow-slate-900/5";
 
   return (
     <header
       ref={navContainerRef}
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 backdrop-blur-xl ${
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         isDarkMode
-          ? "border-slate-800/80 bg-[#060B17]/80"
-          : "border-slate-200/70 bg-white/80"
+          ? "border-slate-800 bg-[#060B17]/95"
+          : "border-slate-200 bg-white/95"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -464,13 +464,13 @@ const Navbar = ({
             <button
               type="button"
               onClick={onOpenCarePlan}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition shadow-sm whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition whitespace-nowrap cursor-pointer ${
                 isDarkMode
-                  ? "bg-gradient-to-r from-sky-500 to-teal-500 text-white hover:brightness-110 shadow-sky-500/20"
-                  : "bg-slate-900 text-white hover:bg-slate-800 shadow-slate-900/15"
+                  ? "bg-sky-600 text-white hover:bg-sky-500"
+                  : "bg-sky-600 text-white hover:bg-sky-700"
               }`}
             >
-              <FiHeart size={13} className="text-teal-300" />
+              <FiHeart size={13} />
               <span>Care Plan</span>
             </button>
 
@@ -519,13 +519,9 @@ const Navbar = ({
             <button
               type="button"
               onClick={onOpenCarePlan}
-              className={`hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold ${
-                isDarkMode
-                  ? "bg-gradient-to-r from-sky-500 to-teal-500 text-white"
-                  : "bg-slate-900 text-white"
-              }`}
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
             >
-              <FiHeart size={12} className="text-teal-300" />
+              <FiHeart size={12} />
               <span>Care Plan</span>
             </button>
             <button
@@ -639,13 +635,9 @@ const Navbar = ({
                   setMenuOpen(false);
                   onOpenCarePlan();
                 }}
-                className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-white shadow-sm ${
-                  isDarkMode
-                    ? "bg-gradient-to-r from-sky-500 to-teal-500"
-                    : "bg-slate-900"
-                }`}
+                className="flex items-center justify-center gap-2 rounded-xl bg-sky-600 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
               >
-                <FiHeart size={13} className="text-teal-300" />
+                <FiHeart size={13} />
                 <span>Care Plan</span>
               </button>
             </div>

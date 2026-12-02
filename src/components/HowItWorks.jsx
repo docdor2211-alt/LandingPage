@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
 import {
-  FiActivity,
-  FiArrowRight,
-  FiCalendar,
-  FiFileText,
-  FiLock,
-  FiShield,
-  FiTruck,
-  FiVideo,
-} from "react-icons/fi";
+  Activity,
+  ArrowRight,
+  Calendar,
+  FileText,
+  Lock,
+  ShieldCheck,
+  Truck,
+  Video,
+} from "lucide-react";
 import Link from "../router/Link";
 import { ROUTES } from "../router/routes";
 
@@ -16,22 +16,22 @@ const ASSURANCES = [
   {
     title: "NMC-Verified Doctors",
     desc: "Strict credential & license checks",
-    icon: FiShield,
+    icon: ShieldCheck,
   },
   {
     title: "NABL Partner Labs",
     desc: "Sterile home sample collection",
-    icon: FiActivity,
+    icon: Activity,
   },
   {
     title: "60-Min Pharmacy",
     desc: "Pharmacist-checked dispatch",
-    icon: FiTruck,
+    icon: Truck,
   },
   {
     title: "Encrypted Health Vault",
     desc: "AES-256 private records",
-    icon: FiLock,
+    icon: Lock,
   },
 ];
 
@@ -41,31 +41,31 @@ const JOURNEY_STEPS = [
     title: "Describe Symptoms or Pick Care",
     description:
       "Select a specialty consultation, diagnostic panel, or chat with our AI Health Assistant to organize symptoms first.",
-    icon: FiCalendar,
+    icon: Calendar,
   },
   {
     step: "02",
     title: "Consult a Specialist in Minutes",
     description:
       "Join an HD video visit in under 10 minutes or confirm a priority in-clinic slot near your neighborhood.",
-    icon: FiVideo,
+    icon: Video,
   },
   {
     step: "03",
     title: "Instant Rx, Labs & Delivery",
     description:
       "Receive a signed digital prescription with one-tap medicine delivery and home phlebotomy follow-ups.",
-    icon: FiFileText,
+    icon: FileText,
   },
 ];
 
 const HowItWorks = ({ isDarkMode }) => {
   return (
     <section
-      className={`border-y py-16 sm:py-20 transition-colors duration-300 ${
+      className={`border-b py-16 sm:py-20 transition-colors duration-300 ${
         isDarkMode
-          ? "border-slate-800/80 bg-slate-950"
-          : "border-slate-200/70 bg-white"
+          ? "border-slate-800/80 bg-[#060B17]"
+          : "border-slate-200/80 bg-white"
       }`}
     >
       <div className="mx-auto max-w-7xl px-6">
@@ -76,14 +76,20 @@ const HowItWorks = ({ isDarkMode }) => {
             return (
               <div
                 key={item.title}
-                className={`flex items-center gap-3.5 rounded-2xl border p-4 transition ${
+                className={`flex items-center gap-3.5 rounded-2xl border p-4 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/70"
-                    : "border-slate-200/80 bg-slate-50/70"
+                    ? "border-slate-800 bg-slate-900"
+                    : "border-slate-200 bg-slate-50/70"
                 }`}
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/12 text-sky-500">
-                  <Icon size={20} />
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                    isDarkMode
+                      ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                      : "border-sky-100 bg-sky-50 text-sky-600"
+                  }`}
+                >
+                  <Icon size={19} />
                 </div>
                 <div>
                   <p className="text-sm font-bold">{item.title}</p>
@@ -101,13 +107,13 @@ const HowItWorks = ({ isDarkMode }) => {
         </div>
 
         {/* 3-Step Patient Flow */}
-        <div className="mt-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="mt-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-sky-500">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
               How Docdor Works
             </span>
             <h2
-              className={`mt-2 text-2xl sm:text-3xl font-extrabold ${
+              className={`mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight ${
                 isDarkMode ? "text-white" : "text-slate-900"
               }`}
             >
@@ -116,10 +122,10 @@ const HowItWorks = ({ isDarkMode }) => {
           </div>
           <Link
             to={`${ROUTES.CONTACT}?topic=package`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-500 hover:text-sky-400 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 transition-colors"
           >
             <span>Start a consultation</span>
-            <FiArrowRight />
+            <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -129,23 +135,29 @@ const HowItWorks = ({ isDarkMode }) => {
             return (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className={`relative rounded-3xl border p-7 transition ${
+                transition={{ duration: 0.28, delay: idx * 0.06 }}
+                className={`rounded-2xl border p-6 sm:p-7 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/90 hover:border-sky-500/40"
-                    : "border-slate-200/80 bg-slate-50/50 hover:border-sky-300 hover:bg-white shadow-xs"
+                    ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
+                    : "border-slate-200 bg-slate-50/50 hover:border-sky-300 hover:bg-white shadow-2xs"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/15 to-teal-500/15 text-sky-500">
-                    <Icon size={22} />
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border ${
+                      isDarkMode
+                        ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                        : "border-sky-100 bg-sky-50 text-sky-600"
+                    }`}
+                  >
+                    <Icon size={20} />
                   </div>
                   <span
-                    className={`text-3xl font-extrabold tabular-nums ${
-                      isDarkMode ? "text-slate-800" : "text-slate-200"
+                    className={`text-2xl font-extrabold tabular-nums ${
+                      isDarkMode ? "text-slate-700" : "text-slate-200"
                     }`}
                   >
                     {item.step}
@@ -169,4 +181,3 @@ const HowItWorks = ({ isDarkMode }) => {
 };
 
 export default HowItWorks;
-

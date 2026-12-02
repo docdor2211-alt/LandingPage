@@ -141,14 +141,14 @@ const Contact = ({ isDarkMode }) => {
     });
   };
 
-  const inputBase = `w-full rounded-2xl border px-4 py-3 text-sm transition focus:outline-none focus:ring-2 ${
+  const inputBase = `w-full rounded-xl border px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 ${
     isDarkMode
       ? "border-slate-700 bg-slate-800/80 text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:ring-sky-500/30"
-      : "border-slate-200 bg-slate-50/70 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-400 focus:ring-sky-400/25"
+      : "border-slate-200 bg-slate-50/70 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-sky-500/20"
   }`;
 
   return (
-    <div>
+    <div className={isDarkMode ? "bg-[#060B17]" : "bg-slate-50/60"}>
       <PageHero
         isDarkMode={isDarkMode}
         badge="24/7 PATIENT & PARTNER DESK"
@@ -177,20 +177,20 @@ const Contact = ({ isDarkMode }) => {
         <div className="flex flex-wrap gap-3">
           <a
             href="tel:+919876543210"
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105"
+            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
             <FiPhone />
             <span className="tabular-nums">+91 98765 43210</span>
           </a>
           <a
             href="mailto:support@docdor.com"
-            className={`inline-flex items-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold transition ${
+            className={`inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition ${
               isDarkMode
-                ? "border-slate-700 bg-slate-800/80 text-slate-100 hover:border-sky-500/50"
-                : "border-slate-200 bg-white text-slate-800 hover:border-sky-300 shadow-xs"
+                ? "border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-600"
+                : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
             }`}
           >
-            <FiMail className="text-sky-500" />
+            <FiMail className="text-sky-600 dark:text-sky-400" />
             <span>support@docdor.com</span>
           </a>
         </div>
@@ -199,14 +199,14 @@ const Contact = ({ isDarkMode }) => {
       <div className="mx-auto max-w-7xl px-6 py-12 md:py-16">
         {/* Emergency Disclaimer */}
         <div
-          className={`mb-10 flex flex-col gap-3 rounded-3xl border p-5 sm:flex-row sm:items-center sm:justify-between ${
+          className={`mb-10 flex flex-col gap-3 rounded-2xl border p-5 sm:flex-row sm:items-center sm:justify-between ${
             isDarkMode
               ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
               : "border-amber-200 bg-amber-50/90 text-amber-950"
           }`}
         >
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-500">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
               <FiAlertTriangle size={18} />
             </div>
             <p className="text-sm leading-relaxed">
@@ -228,7 +228,7 @@ const Contact = ({ isDarkMode }) => {
         </div>
 
         {/* Contact Channels */}
-        <div className="mb-12 grid gap-6 md:grid-cols-3">
+        <div className="mb-10 grid gap-5 md:grid-cols-3">
           {[
             {
               icon: FiPhone,
@@ -260,21 +260,27 @@ const Contact = ({ isDarkMode }) => {
               <a
                 key={card.title}
                 href={card.href}
-                className={`group rounded-3xl border p-6 transition-all duration-300 ${
+                className={`group rounded-2xl border p-6 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/90 hover:border-sky-500/50"
-                    : "border-slate-200/80 bg-white shadow-sm hover:border-sky-300"
+                    ? "border-slate-800 bg-slate-900 hover:border-sky-500/50"
+                    : "border-slate-200 bg-white shadow-2xs hover:border-sky-300"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-sky-500 transition group-hover:scale-105">
-                    <Icon size={20} />
+                  <div
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
+                      isDarkMode
+                        ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                        : "border-sky-100 bg-sky-50 text-sky-600"
+                    }`}
+                  >
+                    <Icon size={19} />
                   </div>
                   <span
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                    className={`rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${
                       isDarkMode
-                        ? "bg-slate-800 text-slate-300"
-                        : "bg-sky-50 text-sky-700"
+                        ? "border-slate-700 bg-slate-800 text-slate-300"
+                        : "border-sky-200 bg-sky-50 text-sky-700"
                     }`}
                   >
                     {card.sla}
@@ -287,7 +293,7 @@ const Contact = ({ isDarkMode }) => {
                 >
                   {card.title}
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-lg font-extrabold tabular-nums group-hover:text-sky-500 transition-colors">
+                <p className="mt-1 flex items-center gap-1.5 text-lg font-extrabold tabular-nums group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                   <span>{card.detail}</span>
                   <FiArrowUpRight size={16} className="opacity-0 transition-opacity group-hover:opacity-100" />
                 </p>
@@ -300,15 +306,16 @@ const Contact = ({ isDarkMode }) => {
         </div>
 
         {/* Form + City Hubs */}
-        <div className="grid gap-10 lg:grid-cols-12 items-start">
+        <div className="grid gap-8 lg:grid-cols-12 items-start">
           {/* Interactive Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`lg:col-span-7 rounded-[2rem] border p-6 sm:p-8 ${
+            transition={{ duration: 0.3 }}
+            className={`lg:col-span-7 rounded-2xl border p-6 sm:p-8 ${
               isDarkMode
-                ? "border-slate-800 bg-slate-900/90"
-                : "border-slate-200/80 bg-white shadow-[0_20px_50px_rgba(14,165,233,0.08)]"
+                ? "border-slate-800 bg-slate-900"
+                : "border-slate-200 bg-white shadow-2xs"
             }`}
           >
             {submittedTicket ? (
@@ -359,13 +366,13 @@ const Contact = ({ isDarkMode }) => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-105"
+                    className="rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
                   >
                     Send Another Message
                   </button>
                   <Link
                     to={ROUTES.HELP_CENTER}
-                    className={`rounded-2xl border px-6 py-3 text-sm font-semibold transition ${
+                    className={`rounded-xl border px-6 py-3 text-sm font-semibold transition ${
                       isDarkMode
                         ? "border-slate-700 text-slate-200 hover:bg-slate-800"
                         : "border-slate-200 text-slate-700 hover:bg-slate-50"
@@ -561,7 +568,7 @@ const Contact = ({ isDarkMode }) => {
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105 cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
                   >
                     <FiSend />
                     <span>Submit Support Request</span>
@@ -574,16 +581,16 @@ const Contact = ({ isDarkMode }) => {
           {/* Regional Care Hubs */}
           <div className="lg:col-span-5 space-y-6">
             <div
-              className={`rounded-[2rem] border p-6 sm:p-8 ${
+              className={`rounded-2xl border p-6 sm:p-8 ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/90"
-                  : "border-slate-200/80 bg-white shadow-sm"
+                  ? "border-slate-800 bg-slate-900"
+                  : "border-slate-200 bg-white shadow-2xs"
               }`}
             >
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 City Care Hubs
               </span>
-              <h2 className="mt-1.5 text-2xl font-extrabold">Regional Offices & Operations</h2>
+              <h2 className="mt-1.5 text-2xl font-extrabold">Regional Offices &amp; Operations</h2>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {CITY_HUBS.map((hub) => {
@@ -595,7 +602,7 @@ const Contact = ({ isDarkMode }) => {
                       onClick={() => setSelectedHubId(hub.id)}
                       className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                         active
-                          ? "bg-gradient-to-r from-sky-500 to-teal-500 text-white shadow-md shadow-sky-500/20"
+                          ? "bg-sky-600 text-white"
                           : isDarkMode
                             ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
                             : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -610,16 +617,16 @@ const Contact = ({ isDarkMode }) => {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeHub.id}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
-                  className={`mt-6 rounded-2xl border p-5 space-y-4 ${
-                    isDarkMode ? "border-slate-800 bg-slate-800/55" : "border-sky-100 bg-sky-50/60"
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18 }}
+                  className={`mt-5 rounded-xl border p-5 space-y-4 ${
+                    isDarkMode ? "border-slate-800 bg-slate-800/55" : "border-slate-200 bg-slate-50/70"
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <FiMapPin className="mt-1 shrink-0 text-sky-500" size={18} />
+                    <FiMapPin className="mt-1 shrink-0 text-sky-600 dark:text-sky-400" size={18} />
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">
                         Address
@@ -629,7 +636,7 @@ const Contact = ({ isDarkMode }) => {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <FiClock className="mt-1 shrink-0 text-sky-500" size={18} />
+                    <FiClock className="mt-1 shrink-0 text-sky-600 dark:text-sky-400" size={18} />
                     <div>
                       <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">
                         Operating Hours
@@ -641,14 +648,14 @@ const Contact = ({ isDarkMode }) => {
                   <div className="flex flex-wrap gap-3 pt-1 text-xs sm:text-sm">
                     <a
                       href={`tel:${activeHub.phone.replace(/\s/g, "")}`}
-                      className="inline-flex items-center gap-1.5 font-bold text-sky-500 hover:underline tabular-nums"
+                      className="inline-flex items-center gap-1.5 font-bold text-sky-600 dark:text-sky-400 hover:underline tabular-nums"
                     >
                       <FiPhone size={14} />
                       <span>{activeHub.phone}</span>
                     </a>
                     <a
                       href={`mailto:${activeHub.email}`}
-                      className="inline-flex items-center gap-1.5 font-bold text-sky-500 hover:underline"
+                      className="inline-flex items-center gap-1.5 font-bold text-sky-600 dark:text-sky-400 hover:underline"
                     >
                       <FiMail size={14} />
                       <span>{activeHub.email}</span>
@@ -657,16 +664,16 @@ const Contact = ({ isDarkMode }) => {
 
                   <div
                     className={`flex flex-wrap gap-2 pt-3 border-t ${
-                      isDarkMode ? "border-slate-700/80" : "border-sky-200/60"
+                      isDarkMode ? "border-slate-700/80" : "border-slate-200"
                     }`}
                   >
                     {activeHub.highlights.map((item) => (
                       <span
                         key={item}
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
                           isDarkMode
-                            ? "bg-slate-900 text-slate-300"
-                            : "bg-white text-slate-700 shadow-xs"
+                            ? "border-slate-700 bg-slate-900 text-slate-300"
+                            : "border-slate-200 bg-white text-slate-700"
                         }`}
                       >
                         {item}
@@ -678,10 +685,10 @@ const Contact = ({ isDarkMode }) => {
             </div>
 
             <div
-              className={`rounded-[2rem] border p-6 ${
+              className={`rounded-2xl border p-6 ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/90"
-                  : "border-slate-200/80 bg-white shadow-sm"
+                  ? "border-slate-800 bg-slate-900"
+                  : "border-slate-200 bg-white shadow-2xs"
               }`}
             >
               <h3 className="text-lg font-bold">Looking for Refund or Policy Help?</h3>
@@ -695,7 +702,11 @@ const Contact = ({ isDarkMode }) => {
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link
                   to={ROUTES.REFUND_POLICY}
-                  className="rounded-xl bg-sky-500/15 px-4 py-2 text-xs font-bold text-sky-500 hover:bg-sky-500/25 transition"
+                  className={`rounded-xl border px-4 py-2 text-xs font-semibold transition ${
+                    isDarkMode
+                      ? "border-sky-500/30 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20"
+                      : "border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100"
+                  }`}
                 >
                   Refund Calculator
                 </Link>

@@ -28,10 +28,10 @@ const BottomNavigation = ({ isDarkMode }) => {
     >
       <div className="mx-auto max-w-md relative">
         <div
-          className={`flex items-center justify-between rounded-2xl border px-3 py-1.5 shadow-xl backdrop-blur-xl ${
+          className={`flex items-center justify-between rounded-2xl border px-3 py-1.5 shadow-md ${
             isDarkMode
-              ? "border-slate-700/80 bg-slate-900/92 shadow-black/50"
-              : "border-slate-200/90 bg-white/92 shadow-sky-900/10"
+              ? "border-slate-800 bg-slate-900 shadow-black/40"
+              : "border-slate-200 bg-white shadow-slate-900/5"
           }`}
         >
           <Link
@@ -77,7 +77,7 @@ const BottomNavigation = ({ isDarkMode }) => {
           to={`${ROUTES.CONTACT}?topic=package`}
           aria-label="Book Consultation"
           title="Book Consultation"
-          className={`absolute left-1/2 -top-5 -translate-x-1/2 flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 via-cyan-500 to-teal-500 text-white shadow-lg shadow-sky-500/35 ring-4 transition-transform active:scale-95 hover:scale-105 ${
+          className={`absolute left-1/2 -top-5 -translate-x-1/2 flex h-13 w-13 items-center justify-center rounded-2xl bg-sky-600 text-white shadow-md ring-4 transition hover:bg-sky-700 active:scale-95 ${
             isDarkMode ? "ring-[#060B17]" : "ring-slate-50"
           }`}
         >

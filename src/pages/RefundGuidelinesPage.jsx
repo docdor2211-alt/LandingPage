@@ -237,7 +237,7 @@ const RefundGuidelinesPage = ({ isDarkMode }) => {
         <button
           type="button"
           onClick={scrollToChecker}
-          className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-sky-500/20 transition hover:brightness-105 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
         >
           <span>Check Refund Eligibility</span>
           <FiArrowRight size={14} />
@@ -264,15 +264,15 @@ const RefundGuidelinesPage = ({ isDarkMode }) => {
       topBanner={
         <div
           id="refund-checker"
-          className={`print:hidden scroll-mt-24 rounded-[2rem] border p-6 sm:p-8 ${
+          className={`print:hidden scroll-mt-24 rounded-2xl border p-6 sm:p-8 ${
             isDarkMode
-              ? "border-sky-500/30 bg-slate-900/95"
-              : "border-slate-200/80 bg-white shadow-[0_20px_50px_rgba(14,165,233,0.1)]"
+              ? "border-slate-800 bg-slate-900"
+              : "border-slate-200 bg-white shadow-2xs"
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 Interactive Eligibility Checker
               </span>
               <h2 className="mt-1 text-xl sm:text-2xl font-extrabold">
@@ -296,15 +296,17 @@ const RefundGuidelinesPage = ({ isDarkMode }) => {
                         key={key}
                         type="button"
                         onClick={() => handleServiceChange(key)}
-                        className={`flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-left text-xs font-semibold transition cursor-pointer ${
+                        className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-left text-xs font-semibold transition cursor-pointer ${
                           active
-                            ? "border-sky-500 bg-sky-500/15 text-sky-500 shadow-xs"
+                            ? isDarkMode
+                              ? "border-sky-500 bg-sky-500/15 text-sky-300"
+                              : "border-sky-600 bg-sky-50 text-sky-700"
                             : isDarkMode
                               ? "border-slate-800 bg-slate-800/70 text-slate-300 hover:border-slate-700"
-                              : "border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-300"
+                              : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
                         }`}
                       >
-                        <Icon className="shrink-0 text-sky-500" size={14} />
+                        <Icon className="shrink-0 text-sky-600 dark:text-sky-400" size={14} />
                         <span>{item.label}</span>
                       </button>
                     );
@@ -323,10 +325,10 @@ const RefundGuidelinesPage = ({ isDarkMode }) => {
                   id="refund-scenario-select"
                   value={scenarioId}
                   onChange={(e) => setScenarioId(e.target.value)}
-                  className={`w-full rounded-2xl border px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 transition ${
+                  className={`w-full rounded-xl border px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 transition ${
                     isDarkMode
                       ? "border-slate-700 bg-slate-800 text-slate-100 focus:border-sky-500 focus:ring-sky-500/30"
-                      : "border-slate-200 bg-slate-50 text-slate-900 focus:bg-white focus:border-sky-400 focus:ring-sky-400/25"
+                      : "border-slate-200 bg-slate-50 text-slate-900 focus:bg-white focus:border-sky-500 focus:ring-sky-500/20"
                   }`}
                 >
                   {currentService.options.map((opt) => (
@@ -358,13 +360,13 @@ const RefundGuidelinesPage = ({ isDarkMode }) => {
                 >
                   <div className="flex items-center gap-2">
                     {activeScenario.eligible ? (
-                      <FiCheckCircle className="text-emerald-500" size={18} />
+                      <FiCheckCircle className="text-emerald-600 dark:text-emerald-400" size={18} />
                     ) : (
-                      <FiAlertCircle className="text-amber-500" size={18} />
+                      <FiAlertCircle className="text-amber-600 dark:text-amber-400" size={18} />
                     )}
                     <span
                       className={`text-xs font-bold uppercase tracking-wider ${
-                        activeScenario.eligible ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"
+                        activeScenario.eligible ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"
                       }`}
                     >
                       {activeScenario.eligible ? "Eligible for Refund / Credit" : "Policy Restriction"}
@@ -389,7 +391,7 @@ const RefundGuidelinesPage = ({ isDarkMode }) => {
 
                   <Link
                     to={`${ROUTES.CONTACT}?topic=refund`}
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:brightness-105"
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-700"
                   >
                     <span>Submit Refund Request</span>
                     <FiArrowRight />

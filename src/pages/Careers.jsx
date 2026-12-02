@@ -201,7 +201,7 @@ const Careers = ({ isDarkMode }) => {
           <button
             type="button"
             onClick={scrollToRoles}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
           >
             <span>Explore {JOB_OPENINGS.length} Open Roles</span>
             <FiArrowRight />
@@ -209,10 +209,10 @@ const Careers = ({ isDarkMode }) => {
           <button
             type="button"
             onClick={scrollToPerks}
-            className={`inline-flex items-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition cursor-pointer ${
               isDarkMode
-                ? "border-slate-700 bg-slate-800/80 text-slate-100 hover:border-sky-500/50"
-                : "border-slate-200 bg-white text-slate-800 hover:border-sky-300 shadow-xs"
+                ? "border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-600"
+                : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
             }`}
           >
             <span>Benefits &amp; Culture</span>
@@ -224,29 +224,35 @@ const Careers = ({ isDarkMode }) => {
       <section id="careers-perks" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-14 md:py-16">
         <div className="max-w-2xl">
           <span
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${pillBadgeClass}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold uppercase tracking-wider ${pillBadgeClass}`}
           >
             Why Docdor
           </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold">
-            Crafted for Builders & Clinicians
+          <h2 className="mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Crafted for Builders &amp; Clinicians
           </h2>
         </div>
 
-        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PERKS.map((perk) => {
             const Icon = perk.icon;
             return (
               <div
                 key={perk.title}
-                className={`group rounded-3xl border p-6 transition-all duration-300 ${
+                className={`rounded-2xl border p-6 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/90 hover:border-sky-500/40"
-                    : "border-slate-200/80 bg-white shadow-[0_14px_35px_rgba(14,165,233,0.07)] hover:border-sky-300"
+                    ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
+                    : "border-slate-200 bg-white shadow-2xs hover:border-sky-300"
                 }`}
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-sky-500 transition-transform group-hover:scale-105">
-                  <Icon size={20} />
+                <div
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
+                    isDarkMode
+                      ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                      : "border-sky-100 bg-sky-50 text-sky-600"
+                  }`}
+                >
+                  <Icon size={19} />
                 </div>
                 <h3 className="mt-4 text-lg font-bold">{perk.title}</h3>
                 <p
@@ -265,15 +271,15 @@ const Careers = ({ isDarkMode }) => {
       {/* Open Roles Directory */}
       <section id="open-roles" className="mx-auto max-w-7xl px-6 pb-20 scroll-mt-24">
         <div
-          className={`rounded-[2rem] border p-6 sm:p-8 ${
+          className={`rounded-2xl border p-6 sm:p-8 ${
             isDarkMode
-              ? "border-slate-800 bg-slate-900/90"
-              : "border-slate-200/80 bg-white shadow-sm"
+              ? "border-slate-800 bg-slate-900"
+              : "border-slate-200 bg-white shadow-2xs"
           }`}
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 Current Openings
               </span>
               <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold">Open Positions</h2>
@@ -285,17 +291,17 @@ const Careers = ({ isDarkMode }) => {
 
             {/* Search */}
             <div className="relative w-full lg:w-80">
-              <FiSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search role or city..."
                 aria-label="Search open positions"
-                className={`w-full rounded-2xl border py-2.5 pl-11 pr-9 text-sm focus:outline-none focus:ring-2 transition ${
+                className={`w-full rounded-xl border py-2.5 pl-10 pr-9 text-sm focus:outline-none focus:ring-2 transition ${
                   isDarkMode
                     ? "border-slate-700 bg-slate-800 text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:ring-sky-500/30"
-                    : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-400 focus:ring-sky-400/25"
+                    : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-sky-500 focus:ring-sky-500/20"
                 }`}
               />
               {searchQuery && (
@@ -314,7 +320,7 @@ const Careers = ({ isDarkMode }) => {
           {/* Filter Pills */}
           <div
             className={`mt-6 flex flex-col gap-4 border-t pt-6 ${
-              isDarkMode ? "border-slate-800" : "border-slate-200/80"
+              isDarkMode ? "border-slate-800" : "border-slate-100"
             }`}
           >
             <div className="flex flex-wrap items-center gap-2">
@@ -329,9 +335,9 @@ const Careers = ({ isDarkMode }) => {
                     key={dept}
                     type="button"
                     onClick={() => setSelectedDept(dept)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                       active
-                        ? "bg-gradient-to-r from-sky-500 to-teal-500 text-white shadow-sm"
+                        ? "bg-sky-600 text-white"
                         : isDarkMode
                           ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
                           : "bg-slate-100 text-slate-700 hover:bg-slate-200"
@@ -357,7 +363,7 @@ const Careers = ({ isDarkMode }) => {
                     key={mode}
                     type="button"
                     onClick={() => setSelectedMode(mode)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                       active
                         ? isDarkMode
                           ? "border border-sky-400/50 bg-sky-500/20 text-sky-300"
@@ -393,7 +399,7 @@ const Careers = ({ isDarkMode }) => {
                     setSelectedMode("All");
                     setSearchQuery("");
                   }}
-                  className="mt-4 rounded-xl bg-sky-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-400 transition"
+                  className="mt-4 rounded-xl bg-sky-600 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-700 transition cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -411,17 +417,23 @@ const Careers = ({ isDarkMode }) => {
                           : "border-sky-300 bg-sky-50/35"
                         : isDarkMode
                           ? "border-slate-800 bg-slate-800/35 hover:border-slate-700"
-                          : "border-slate-200/80 bg-slate-50/50 hover:border-sky-200"
+                          : "border-slate-200 bg-slate-50/50 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex flex-col gap-4 p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-sky-500/15 px-3 py-0.5 text-xs font-semibold text-sky-500">
+                          <span
+                            className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${
+                              isDarkMode
+                                ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
+                                : "border-sky-200 bg-sky-50 text-sky-700"
+                            }`}
+                          >
                             {role.department}
                           </span>
                           <span
-                            className={`rounded-full px-3 py-0.5 text-xs font-medium ${
+                            className={`rounded-md px-2.5 py-0.5 text-xs font-medium ${
                               isDarkMode
                                 ? "bg-slate-800 text-slate-300"
                                 : "border border-slate-200 bg-white text-slate-700"
@@ -429,7 +441,7 @@ const Careers = ({ isDarkMode }) => {
                           >
                             {role.mode}
                           </span>
-                          <span className="text-xs font-bold text-emerald-500 tabular-nums">
+                          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
                             {role.compensation}
                           </span>
                         </div>
@@ -442,15 +454,15 @@ const Careers = ({ isDarkMode }) => {
                           }`}
                         >
                           <span className="inline-flex items-center gap-1.5">
-                            <FiMapPin className="text-sky-500" />
+                            <FiMapPin className="text-sky-600 dark:text-sky-400" />
                             {role.location}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <FiBriefcase className="text-sky-500" />
+                            <FiBriefcase className="text-sky-600 dark:text-sky-400" />
                             {role.type}
                           </span>
                           <span className="inline-flex items-center gap-1.5 tabular-nums">
-                            <FiClock className="text-sky-500" />
+                            <FiClock className="text-sky-600 dark:text-sky-400" />
                             {role.experience}
                           </span>
                         </div>
@@ -463,8 +475,8 @@ const Careers = ({ isDarkMode }) => {
                           aria-expanded={isExpanded}
                           className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ${
                             isDarkMode
-                              ? "border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-500"
-                              : "border-slate-200 bg-white text-slate-800 hover:border-sky-300"
+                              ? "border-slate-700 bg-slate-900 text-slate-200 hover:border-slate-600"
+                              : "border-slate-200 bg-white text-slate-800 hover:border-slate-300"
                           }`}
                         >
                           <span>{isExpanded ? "Hide Details" : "Role Details"}</span>
@@ -474,7 +486,7 @@ const Careers = ({ isDarkMode }) => {
                         <button
                           type="button"
                           onClick={() => openApplyModal(role)}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-sky-500/20 transition hover:brightness-105 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
                         >
                           <span>Apply Now</span>
                           <FiArrowRight />
@@ -566,17 +578,17 @@ const Careers = ({ isDarkMode }) => {
               role="dialog"
               aria-modal="true"
               aria-labelledby="apply-modal-title"
-              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              exit={{ opacity: 0, scale: 0.97, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className={`relative my-8 w-full max-w-lg overflow-hidden rounded-3xl border shadow-2xl ${
+              className={`relative my-8 w-full max-w-lg overflow-hidden rounded-2xl border shadow-xl ${
                 isDarkMode
                   ? "border-slate-700 bg-slate-900 text-slate-100"
-                  : "border-sky-100 bg-white text-slate-900"
+                  : "border-slate-200 bg-white text-slate-900"
               }`}
             >
-              <div className="h-1.5 w-full bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500" />
+              <div className="h-1 w-full bg-sky-600" />
 
               <div className="relative p-6 sm:p-8">
                 <button
@@ -609,7 +621,7 @@ const Careers = ({ isDarkMode }) => {
                     <button
                       type="button"
                       onClick={closeApplyModal}
-                      className="mt-6 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 px-6 py-3 text-sm font-semibold text-white"
+                      className="mt-6 rounded-xl bg-sky-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-sky-700 transition cursor-pointer"
                     >
                       Back to Open Roles
                     </button>
@@ -782,7 +794,7 @@ const Careers = ({ isDarkMode }) => {
 
                       <button
                         type="submit"
-                        className="w-full rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105 cursor-pointer"
+                        className="w-full rounded-xl bg-sky-600 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
                       >
                         Submit Application
                       </button>

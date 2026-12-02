@@ -114,15 +114,15 @@ const ToggleSwitch = ({ checked, onChange, label, isDarkMode }) => (
     role="switch"
     aria-checked={checked}
     onClick={() => onChange(!checked)}
-    className={`inline-flex items-center gap-2.5 rounded-2xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
+    className={`inline-flex items-center gap-2.5 rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer ${
       isDarkMode
-        ? "border-slate-700 bg-slate-800/80 text-slate-200 hover:border-slate-600"
-        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-sky-300"
+        ? "border-slate-700 bg-slate-800 text-slate-200 hover:border-slate-600"
+        : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300"
     }`}
   >
     <span
       className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-        checked ? "bg-gradient-to-r from-sky-500 to-teal-500" : isDarkMode ? "bg-slate-600" : "bg-slate-300"
+        checked ? "bg-sky-600" : isDarkMode ? "bg-slate-600" : "bg-slate-300"
       }`}
     >
       <span
@@ -189,7 +189,7 @@ const ConfidentialityPage = ({ isDarkMode }) => {
         <button
           type="button"
           onClick={scrollToPrivacyControls}
-          className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md shadow-sky-500/20 transition hover:brightness-105 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
         >
           <FiSliders size={14} />
           <span>Manage Privacy Controls</span>
@@ -219,15 +219,15 @@ const ConfidentialityPage = ({ isDarkMode }) => {
       topBanner={
         <div
           id="privacy-controls"
-          className={`print:hidden scroll-mt-24 rounded-3xl border p-6 sm:p-7 ${
+          className={`print:hidden scroll-mt-24 rounded-2xl border p-6 sm:p-7 ${
             isDarkMode
-              ? "border-slate-800 bg-slate-900/95"
-              : "border-slate-200/80 bg-white shadow-sm"
+              ? "border-slate-800 bg-slate-900"
+              : "border-slate-200 bg-white shadow-2xs"
           }`}
         >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
                 Interactive Privacy Controls
               </span>
               <h2 className="mt-1 text-lg font-extrabold">Manage Cookie &amp; Telemetry Preferences</h2>
@@ -254,7 +254,7 @@ const ConfidentialityPage = ({ isDarkMode }) => {
               <button
                 type="button"
                 onClick={handleSavePreferences}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-105 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
               >
                 {prefsSaved ? <FiCheck /> : null}
                 <span>{prefsSaved ? "Preferences Saved" : "Save Preferences"}</span>

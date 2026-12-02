@@ -106,17 +106,17 @@ const AboutUs = ({ isDarkMode }) => {
         <div className="flex flex-wrap gap-3">
           <Link
             to={ROUTES.CAREERS}
-            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105"
+            className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
             <span>Join Our Team</span>
             <FiArrowRight />
           </Link>
           <Link
             to={ROUTES.CONTACT}
-            className={`inline-flex items-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold transition ${
+            className={`inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition ${
               isDarkMode
-                ? "border-slate-700 bg-slate-800/80 text-slate-100 hover:border-sky-500/50"
-                : "border-slate-200 bg-white text-slate-900 hover:border-sky-300 shadow-xs"
+                ? "border-slate-700 bg-slate-900 text-slate-100 hover:border-slate-600"
+                : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50 shadow-2xs"
             }`}
           >
             <span>Partner or Contact Us</span>
@@ -132,18 +132,24 @@ const AboutUs = ({ isDarkMode }) => {
             return (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className={`group rounded-3xl border p-6 transition-all duration-300 ${
+                transition={{ duration: 0.28, delay: idx * 0.05 }}
+                className={`rounded-2xl border p-6 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/90 hover:border-sky-500/40"
-                    : "border-slate-200/80 bg-white shadow-[0_14px_35px_rgba(14,165,233,0.08)] hover:border-sky-300"
+                    ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
+                    : "border-slate-200 bg-white shadow-2xs hover:border-sky-300"
                 }`}
               >
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-sky-500 transition-transform group-hover:scale-105">
-                  <Icon size={20} />
+                <div
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
+                    isDarkMode
+                      ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                      : "border-sky-100 bg-sky-50 text-sky-600"
+                  }`}
+                >
+                  <Icon size={19} />
                 </div>
                 <p className="mt-4 text-3xl font-extrabold tabular-nums tracking-tight">
                   {stat.value}
@@ -160,27 +166,27 @@ const AboutUs = ({ isDarkMode }) => {
 
       {/* Mission & Vision */}
       <section
-        className={`border-y py-14 md:py-18 transition-colors ${
+        className={`border-y py-14 md:py-16 transition-colors ${
           isDarkMode
             ? "border-slate-800/80 bg-slate-900/40"
-            : "border-slate-200/70 bg-white/80"
+            : "border-slate-200/80 bg-slate-50/70"
         }`}
       >
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-7 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-2">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className={`relative overflow-hidden rounded-[2rem] border p-7 sm:p-9 ${
+              className={`rounded-2xl border p-7 sm:p-8 ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/95"
-                  : "border-sky-100 bg-gradient-to-br from-sky-50/90 via-white to-white shadow-sm"
+                  ? "border-slate-800 bg-slate-900"
+                  : "border-slate-200 bg-white shadow-2xs"
               }`}
             >
-              <div className="h-1 w-16 rounded-full bg-gradient-to-r from-sky-500 to-cyan-500 mb-5" />
+              <div className="h-1 w-14 rounded-full bg-sky-600 mb-5" />
               <span
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] ${pillBadgeClass}`}
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${pillBadgeClass}`}
               >
                 Our Mission
               </span>
@@ -188,7 +194,7 @@ const AboutUs = ({ isDarkMode }) => {
                 Make timely, trustworthy medical care effortless for every household.
               </h2>
               <p
-                className={`mt-4 text-sm sm:text-base leading-7 ${
+                className={`mt-3 text-sm sm:text-base leading-7 ${
                   isDarkMode ? "text-slate-300" : "text-slate-600"
                 }`}
               >
@@ -197,22 +203,22 @@ const AboutUs = ({ isDarkMode }) => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.08 }}
-              className={`relative overflow-hidden rounded-[2rem] border p-7 sm:p-9 ${
+              transition={{ delay: 0.06 }}
+              className={`rounded-2xl border p-7 sm:p-8 ${
                 isDarkMode
-                  ? "border-slate-800 bg-slate-900/95"
-                  : "border-teal-100 bg-gradient-to-br from-teal-50/60 via-white to-white shadow-sm"
+                  ? "border-slate-800 bg-slate-900"
+                  : "border-slate-200 bg-white shadow-2xs"
               }`}
             >
-              <div className="h-1 w-16 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 mb-5" />
+              <div className="h-1 w-14 rounded-full bg-emerald-600 mb-5" />
               <span
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
                   isDarkMode
-                    ? "border-teal-500/30 bg-teal-500/10 text-teal-300"
-                    : "border-teal-200 bg-teal-50 text-teal-700"
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                    : "border-emerald-200 bg-emerald-50 text-emerald-700"
                 }`}
               >
                 Our Vision
@@ -221,7 +227,7 @@ const AboutUs = ({ isDarkMode }) => {
                 Proactive, AI-supported wellness guided by real clinicians.
               </h2>
               <p
-                className={`mt-4 text-sm sm:text-base leading-7 ${
+                className={`mt-3 text-sm sm:text-base leading-7 ${
                   isDarkMode ? "text-slate-300" : "text-slate-600"
                 }`}
               >
@@ -233,43 +239,49 @@ const AboutUs = ({ isDarkMode }) => {
       </section>
 
       {/* Core Values */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+      <section className="mx-auto max-w-7xl px-6 py-14 md:py-18">
         <div className="mx-auto max-w-2xl text-center">
           <span
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${pillBadgeClass}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold uppercase tracking-wider ${pillBadgeClass}`}
           >
             Our Standards
           </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold">
+          <h2 className="mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight">
             Built Around Patient{" "}
-            <span className="bg-gradient-to-r from-sky-500 to-teal-500 bg-clip-text text-transparent">
-              Safety & Clarity
+            <span className={isDarkMode ? "text-sky-400" : "text-sky-600"}>
+              Safety &amp; Clarity
             </span>
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {CORE_VALUES.map((val, idx) => {
             const Icon = val.icon;
             return (
               <motion.div
                 key={val.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.05 }}
-                className={`group rounded-3xl border p-7 transition-all duration-300 ${
+                transition={{ delay: idx * 0.04 }}
+                className={`rounded-2xl border p-6 sm:p-7 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/90 hover:border-sky-500/40"
-                    : "border-slate-200/80 bg-white shadow-sm hover:border-sky-300"
+                    ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
+                    : "border-slate-200 bg-white shadow-2xs hover:border-sky-300"
                 }`}
               >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-sky-500 transition-transform group-hover:scale-105">
-                  <Icon size={22} />
+                <div
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
+                    isDarkMode
+                      ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                      : "border-sky-100 bg-sky-50 text-sky-600"
+                  }`}
+                >
+                  <Icon size={20} />
                 </div>
-                <h3 className="mt-4 text-xl font-bold">{val.title}</h3>
+                <h3 className="mt-4 text-lg font-bold">{val.title}</h3>
                 <p
-                  className={`mt-2.5 text-sm sm:text-base leading-7 ${
+                  className={`mt-2 text-sm sm:text-base leading-7 ${
                     isDarkMode ? "text-slate-400" : "text-slate-600"
                   }`}
                 >
@@ -430,39 +442,37 @@ const AboutUs = ({ isDarkMode }) => {
       </section>
 
       {/* Our Journey */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+      <section className="mx-auto max-w-7xl px-6 py-14 md:py-18">
         <div className="mx-auto max-w-2xl text-center">
           <span
-            className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${pillBadgeClass}`}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold uppercase tracking-wider ${pillBadgeClass}`}
           >
             Our Journey
           </span>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-extrabold">
+          <h2 className="mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight">
             From Indore Clinic Roots to Multi-City Care
           </h2>
         </div>
 
-        <div className="relative mt-12">
+        <div className="relative mt-10">
           {/* Desktop timeline connector */}
           <div
             className={`pointer-events-none absolute left-8 right-8 top-9 hidden h-px lg:block ${
-              isDarkMode
-                ? "bg-gradient-to-r from-sky-500/20 via-cyan-500/40 to-teal-500/20"
-                : "bg-gradient-to-r from-sky-200 via-cyan-300 to-teal-200"
+              isDarkMode ? "bg-slate-800" : "bg-slate-200"
             }`}
           />
           <div className="relative z-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {COMPANY_MILESTONES.map((step, idx) => (
               <div
                 key={step.year}
-                className={`rounded-3xl border p-6 transition-colors ${
+                className={`rounded-2xl border p-6 transition-colors ${
                   isDarkMode
-                    ? "border-slate-800 bg-slate-900/95 hover:border-sky-500/40"
-                    : "border-slate-200/80 bg-white shadow-sm hover:border-sky-300"
+                    ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
+                    : "border-slate-200 bg-white shadow-2xs hover:border-sky-300"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-block rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 px-3.5 py-1 text-sm font-extrabold tabular-nums text-white shadow-sm">
+                  <span className="inline-block rounded-lg bg-sky-600 px-3 py-1 text-xs sm:text-sm font-bold tabular-nums text-white">
                     {step.year}
                   </span>
                   <span
@@ -488,34 +498,45 @@ const AboutUs = ({ isDarkMode }) => {
 
         {/* Bottom CTA Banner */}
         <div
-          className={`relative mt-16 overflow-hidden rounded-[2rem] border p-8 sm:p-10 md:flex md:items-center md:justify-between gap-8 ${
+          className={`mt-14 rounded-2xl border p-8 sm:p-10 md:flex md:items-center md:justify-between gap-8 ${
             isDarkMode
-              ? "border-sky-500/30 bg-gradient-to-r from-slate-900 via-[#0C162C] to-slate-900"
-              : "border-slate-900/5 bg-slate-900 text-white shadow-2xl shadow-slate-900/15"
+              ? "border-slate-800 bg-slate-900"
+              : "border-slate-200 bg-slate-50"
           }`}
         >
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sky-500/20 blur-3xl" />
-          <div className="relative z-10">
-            <span className="text-xs font-bold uppercase tracking-[0.16em] text-sky-400">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
               Connected Care Starts Here
             </span>
-            <h3 className="mt-2 text-2xl sm:text-3xl font-extrabold text-white">
+            <h3
+              className={`mt-2 text-2xl sm:text-3xl font-extrabold ${
+                isDarkMode ? "text-white" : "text-slate-900"
+              }`}
+            >
               Ready to experience connected care?
             </h3>
-            <p className="mt-2 max-w-xl text-sm sm:text-base text-slate-300">
+            <p
+              className={`mt-2 max-w-xl text-sm sm:text-base ${
+                isDarkMode ? "text-slate-300" : "text-slate-600"
+              }`}
+            >
               Explore open clinical and engineering roles, browse our Help Center, or speak directly with our Indore care team.
             </p>
           </div>
-          <div className="relative z-10 mt-6 md:mt-0 flex flex-wrap gap-3 shrink-0">
+          <div className="mt-6 md:mt-0 flex flex-wrap gap-3 shrink-0">
             <Link
               to={ROUTES.HELP_CENTER}
-              className="rounded-2xl border border-slate-700 bg-slate-800/80 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-800"
+              className={`rounded-xl border px-5 py-3 text-sm font-semibold transition ${
+                isDarkMode
+                  ? "border-slate-700 bg-slate-800 text-slate-100 hover:border-slate-600"
+                  : "border-slate-200 bg-white text-slate-800 hover:border-slate-300 shadow-2xs"
+              }`}
             >
               Help Center
             </Link>
             <Link
               to={ROUTES.CONTACT}
-              className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105"
+              className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
             >
               <span>Contact Us</span>
               <FiArrowRight />

@@ -87,7 +87,7 @@ const HelpCenter = ({ isDarkMode }) => {
   };
 
   return (
-    <div>
+    <div className={isDarkMode ? "bg-[#060B17]" : "bg-slate-50/60"}>
       <PageHero
         isDarkMode={isDarkMode}
         badge="DOCDOR HELP CENTER"
@@ -121,10 +121,10 @@ const HelpCenter = ({ isDarkMode }) => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions (e.g., refund, fasting, prescription, Care Plan)..."
               aria-label="Search help articles and FAQs"
-              className={`w-full rounded-2xl border py-3.5 pl-12 pr-11 text-sm sm:text-base shadow-lg focus:outline-none focus:ring-2 transition ${
+              className={`w-full rounded-xl border py-3.5 pl-12 pr-11 text-sm sm:text-base focus:outline-none focus:ring-2 transition ${
                 isDarkMode
-                  ? "border-slate-700 bg-slate-900/90 text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:ring-sky-500/30"
-                  : "border-sky-200 bg-white text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:ring-sky-400/25 shadow-sky-200/40"
+                  ? "border-slate-700 bg-slate-900 text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:ring-sky-500/30"
+                  : "border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:ring-sky-500/20 shadow-2xs"
               }`}
             />
             {searchQuery && (
@@ -155,12 +155,12 @@ const HelpCenter = ({ isDarkMode }) => {
                     const el = document.getElementById("faq-section");
                     if (el && !activeChip) el.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className={`rounded-full px-3 py-1 text-xs font-semibold transition cursor-pointer ${
+                  className={`rounded-lg px-3 py-1 text-xs font-semibold transition cursor-pointer ${
                     activeChip
-                      ? "bg-gradient-to-r from-sky-500 to-teal-500 text-white shadow-xs"
+                      ? "bg-sky-600 text-white"
                       : isDarkMode
-                        ? "bg-slate-800 text-slate-300 hover:bg-slate-700"
-                        : "border border-sky-200 bg-white/95 text-slate-700 hover:border-sky-400"
+                        ? "border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700"
+                        : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                   }`}
                 >
                   {chip}
@@ -201,30 +201,36 @@ const HelpCenter = ({ isDarkMode }) => {
                 <motion.button
                   key={cat.id}
                   type="button"
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.2 }}
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.18 }}
                   onClick={() => handleCategoryClick(cat.id)}
-                  className={`text-left rounded-3xl border p-6 transition cursor-pointer ${
+                  className={`text-left rounded-2xl border p-6 transition cursor-pointer ${
                     active
                       ? isDarkMode
-                        ? "border-sky-400 bg-sky-500/10 ring-2 ring-sky-400/25"
-                        : "border-sky-500 bg-sky-50/80 ring-2 ring-sky-400/25"
+                        ? "border-sky-500 bg-sky-500/10 ring-2 ring-sky-500/20"
+                        : "border-sky-600 bg-white ring-2 ring-sky-600/15 shadow-sm"
                       : isDarkMode
-                        ? "border-slate-800 bg-slate-900/90 hover:border-sky-500/40"
-                        : "border-slate-200/80 bg-white shadow-sm hover:border-sky-300"
+                        ? "border-slate-800 bg-slate-900 hover:border-sky-500/40"
+                        : "border-slate-200 bg-white shadow-2xs hover:border-sky-300"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-teal-500/15 text-sky-500">
-                      <Icon size={20} />
+                    <div
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
+                        isDarkMode
+                          ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                          : "border-sky-100 bg-sky-50 text-sky-600"
+                      }`}
+                    >
+                      <Icon size={19} />
                     </div>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums ${
+                      className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
                         active
-                          ? "bg-sky-500 text-white"
+                          ? "border-sky-600 bg-sky-600 text-white"
                           : isDarkMode
-                            ? "bg-slate-800 text-slate-300"
-                            : "bg-slate-100 text-slate-600"
+                            ? "border-slate-700 bg-slate-800 text-slate-300"
+                            : "border-slate-200 bg-slate-50 text-slate-600"
                       }`}
                     >
                       {active && <FiCheck size={11} />}
@@ -268,8 +274,8 @@ const HelpCenter = ({ isDarkMode }) => {
           <div className="mt-6 space-y-3.5">
             {filteredFaqs.length === 0 ? (
               <div
-                className={`rounded-3xl border border-dashed p-10 text-center ${
-                  isDarkMode ? "border-slate-700" : "border-slate-300"
+                className={`rounded-2xl border border-dashed p-10 text-center ${
+                  isDarkMode ? "border-slate-700" : "border-slate-300 bg-white"
                 }`}
               >
                 <p className="font-bold">No matching help articles found.</p>
@@ -418,51 +424,66 @@ const HelpCenter = ({ isDarkMode }) => {
         </section>
 
         {/* Policy Shortcuts & Support Escalation */}
-        <section className="mt-16 grid gap-6 lg:grid-cols-12">
+        <section className="mt-14 grid gap-6 lg:grid-cols-12">
           <div
-            className={`relative overflow-hidden lg:col-span-7 rounded-[2rem] border p-7 sm:p-8 ${
+            className={`lg:col-span-7 rounded-2xl border p-7 sm:p-8 ${
               isDarkMode
-                ? "border-sky-500/30 bg-gradient-to-br from-slate-900 via-[#0C162C] to-slate-900"
-                : "border-slate-900/5 bg-slate-900 text-white shadow-xl shadow-slate-900/15"
+                ? "border-slate-800 bg-slate-900"
+                : "border-slate-200 bg-white shadow-2xs"
             }`}
           >
-            <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-sky-500/20 blur-3xl" />
-            <div className="relative z-10">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 text-white shadow-md">
-                <FiMessageSquare size={20} />
-              </div>
-              <h3 className="mt-4 text-2xl font-extrabold text-white">
-                Still need personalized assistance?
-              </h3>
-              <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-300">
-                Our Indore-based patient care team is available 24/7 to help reschedule appointments, trace medicine deliveries, or resolve billing questions.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  to={ROUTES.CONTACT}
-                  className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-sky-500/20 transition hover:brightness-105"
-                >
-                  <span>Contact Support Desk</span>
-                  <FiArrowRight />
-                </Link>
-                <a
-                  href="tel:+919876543210"
-                  className="rounded-2xl border border-slate-700 bg-slate-800/80 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-800 tabular-nums"
-                >
-                  Call +91 98765 43210
-                </a>
-              </div>
+            <div
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${
+                isDarkMode
+                  ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+                  : "border-sky-100 bg-sky-50 text-sky-600"
+              }`}
+            >
+              <FiMessageSquare size={19} />
+            </div>
+            <h3
+              className={`mt-4 text-2xl font-extrabold ${
+                isDarkMode ? "text-white" : "text-slate-900"
+              }`}
+            >
+              Still need personalized assistance?
+            </h3>
+            <p
+              className={`mt-2 text-sm sm:text-base leading-relaxed ${
+                isDarkMode ? "text-slate-300" : "text-slate-600"
+              }`}
+            >
+              Our Indore-based patient care team is available 24/7 to help reschedule appointments, trace medicine deliveries, or resolve billing questions.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to={ROUTES.CONTACT}
+                className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700"
+              >
+                <span>Contact Support Desk</span>
+                <FiArrowRight />
+              </Link>
+              <a
+                href="tel:+919876543210"
+                className={`rounded-xl border px-5 py-3 text-sm font-semibold transition tabular-nums ${
+                  isDarkMode
+                    ? "border-slate-700 bg-slate-800 text-slate-100 hover:border-slate-600"
+                    : "border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300"
+                }`}
+              >
+                Call +91 98765 43210
+              </a>
             </div>
           </div>
 
           <div
-            className={`lg:col-span-5 rounded-[2rem] border p-7 ${
+            className={`lg:col-span-5 rounded-2xl border p-7 ${
               isDarkMode
-                ? "border-slate-800 bg-slate-900/90"
-                : "border-slate-200/80 bg-white shadow-sm"
+                ? "border-slate-800 bg-slate-900"
+                : "border-slate-200 bg-white shadow-2xs"
             }`}
           >
-            <p className="text-xs font-bold uppercase tracking-wider text-sky-500">
+            <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
               Policies &amp; Guides
             </p>
             <h3 className="mt-2 text-xl font-extrabold">Important Patient Policies</h3>
@@ -487,21 +508,21 @@ const HelpCenter = ({ isDarkMode }) => {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`group flex items-center justify-between rounded-2xl border p-3.5 transition ${
+                  className={`group flex items-center justify-between rounded-xl border p-3.5 transition ${
                     isDarkMode
                       ? "border-slate-800 bg-slate-800/50 hover:border-sky-500/50"
-                      : "border-slate-200/80 bg-slate-50 hover:border-sky-300"
+                      : "border-slate-200 bg-slate-50/70 hover:border-sky-300 hover:bg-white"
                   }`}
                 >
                   <div>
-                    <p className="text-sm font-bold group-hover:text-sky-500 transition-colors">
+                    <p className="text-sm font-bold group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
                       {item.label}
                     </p>
                     <p className={`text-xs ${isDarkMode ? "text-slate-400" : "text-slate-500"}`}>
                       {item.desc}
                     </p>
                   </div>
-                  <FiArrowRight className="text-sky-500 transition-transform group-hover:translate-x-1" />
+                  <FiArrowRight className="text-sky-600 dark:text-sky-400 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               ))}
             </div>

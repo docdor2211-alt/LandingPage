@@ -36,7 +36,7 @@ const CarePlanModal = ({ isOpen, onClose, isDarkMode }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -46,19 +46,19 @@ const CarePlanModal = ({ isOpen, onClose, isDarkMode }) => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="care-plan-title"
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            initial={{ opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 16 }}
-            transition={{ duration: 0.22 }}
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full max-w-lg overflow-hidden rounded-3xl border p-6 sm:p-8 shadow-2xl ${
+            className={`relative w-full max-w-lg overflow-hidden rounded-2xl border p-6 sm:p-8 shadow-xl ${
               isDarkMode
-                ? "border-slate-700/90 bg-slate-900 text-slate-100"
+                ? "border-slate-700 bg-slate-900 text-slate-100"
                 : "border-slate-200 bg-white text-slate-900"
             }`}
           >
             {/* Accent top bar */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-sky-600" />
 
             <button
               type="button"
@@ -73,10 +73,14 @@ const CarePlanModal = ({ isOpen, onClose, isDarkMode }) => {
               <FiX size={20} />
             </button>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-gradient-to-r from-slate-900 to-slate-800 px-3.5 py-1.5 text-[11px] font-bold tracking-wider text-white shadow-sm">
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-gradient-to-r from-sky-400 to-teal-400 text-slate-950">
-                <FiHeart size={10} />
-              </span>
+            <div
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase ${
+                isDarkMode
+                  ? "border-sky-500/30 bg-sky-500/10 text-sky-300"
+                  : "border-sky-200 bg-sky-50 text-sky-700"
+              }`}
+            >
+              <FiHeart size={11} />
               <span>DOCDOR CARE PLAN</span>
             </div>
 
@@ -111,7 +115,7 @@ const CarePlanModal = ({ isOpen, onClose, isDarkMode }) => {
                     }`}
                   >
                     {plan.popular && (
-                      <span className="absolute -top-2.5 right-3 rounded-full bg-gradient-to-r from-sky-500 to-teal-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                      <span className="absolute -top-2.5 right-3 rounded-md bg-sky-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                         Best Value
                       </span>
                     )}
@@ -158,7 +162,7 @@ const CarePlanModal = ({ isOpen, onClose, isDarkMode }) => {
               <button
                 type="button"
                 onClick={handleEnroll}
-                className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:brightness-105"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700 cursor-pointer"
               >
                 <span>Request {selectedPlan.label} Plan</span>
                 <FiArrowRight />
@@ -166,7 +170,7 @@ const CarePlanModal = ({ isOpen, onClose, isDarkMode }) => {
               <button
                 type="button"
                 onClick={handleViewTerms}
-                className={`flex items-center justify-center gap-2 rounded-2xl border px-4 py-3.5 text-sm font-semibold transition ${
+                className={`flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition cursor-pointer ${
                   isDarkMode
                     ? "border-slate-700 text-slate-300 hover:bg-slate-800"
                     : "border-slate-200 text-slate-700 hover:bg-slate-50"

@@ -132,7 +132,7 @@ const TermsConditions = ({ isDarkMode }) => {
       sections={TERMS_SECTIONS}
       topBanner={
         <div
-          className={`flex items-start gap-3.5 rounded-3xl border p-5 sm:p-6 ${
+          className={`flex items-start gap-3.5 rounded-2xl border p-5 sm:p-6 ${
             isDarkMode
               ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
               : "border-amber-200 bg-amber-50/90 text-amber-950"
